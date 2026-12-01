@@ -1,0 +1,34 @@
+name: FR3K UX audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unslop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned detector and verify integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/unslop"
+          cd "$RUNNER_TEMP/unslop"
+          npm pack unslop-anything@3.2.0 --ignore-scripts --silent
+          echo 'e801448c4182d4a47fbd6664aad2a57550a2cd414db8d7627b75ecf459b24971b4e46780328cdabb787285615dfa4aea6efd3fc6c98d00721150e5a4c1198c9c  unslop-anything-3.2.0.tgz' | sha512sum --check
+          tar -xzf unslop-anything-3.2.0.tgz
+      - name: Audit web sources (advisory findings; fail on scanner errors)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          node "$RUNNER_TEMP/unslop/package/skills/unslop-anything/scripts/detect.js" --platform web --json . > "$RUNNER_TEMP/unslop-report.json" || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          node -e 'const r=require(process.argv[1]); if(!Number.isInteger(r.filesScanned)||r.filesScanned===0||r.unreadable.length)process.exit(1);const counts={};for(const f of r.findings)counts[f.rule]=(counts[f.rule]||0)+1;console.log(JSON.stringify({filesScanned:r.filesScanned,findings:r.findings.length,byRule:counts},null,2))' "$RUNNER_TEMP/unslop-report.json" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$rc" == 2 ]]; then echo "::warning::UX candidates found; review evidence and intentional brand exceptions before release."; fi
