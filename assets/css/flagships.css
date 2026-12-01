@@ -136,3 +136,14 @@ body{color:#dcffe6;background:
 .next-gate{background:linear-gradient(90deg,rgba(62,255,108,.12),transparent 80%)}
 .foot{background:#020805;color:#a9cbaf}
 .foot a{color:#87ff9d}
+
+/* Accessibility: respect reduced motion and high-contrast system settings. */
+@media (prefers-reduced-motion: reduce) {
+  .product-card:hover { transform: none; }
+  .flagship-progress__fill { transition: none; }
+}
+@media (forced-colors: active) {
+  .flagship-progress__track { border: 1px solid CanvasText; }
+  .flagship-progress__fill { background: Highlight; forced-color-adjust: none; }
+  .state-chip, .source-state-chip { border-color: CanvasText; }
+}
