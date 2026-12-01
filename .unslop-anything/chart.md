@@ -15,3 +15,6 @@ FR3K is an evidence-driven field lab. Retain intentional Matrix/cyberpunk typogr
 
 ## Scope
 Website first; Operations, Waifu Studio, SENTIENCE Android, overlay, Fleet UI and embedded web resources next. Native C/C++/LVGL require separate checks.
+
+## Reconciled baseline (2026-12-01)
+The four invented-stat candidates in invest/index.html are sensitivity-table rows with explicit hypothetical MRR, ARR and valuation-multiple disclosures, not actual revenue. Keep the disclosure and review each future edit. Explicit web-mode scan excludes mobile-only hover rules. Decorative glows and instrument labels require contextual review rather than a blanket waiver.
