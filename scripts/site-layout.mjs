@@ -25,7 +25,7 @@ export function metadata(path, title, description) {
 }
 
 export function navigation(path, main = "main-content") {
-  const links = [["/projects/", "Projects"], ["/media", "Media"], ["/invest/", "Invest"], ["/#contact", "Contact"]];
+  const links = [["/","Platform"], ["/projects/", "Systems"], ["/#evidence", "Evidence"], ["/films/", "Films"], ["/media", "Media"], ["/invest/", "Partner"], ["/#contact", "Contact"]];
   return `<a class="lab-skip" href="#${main}">Skip to content</a>
 <nav class="lab-nav" aria-label="Primary"><div class="lab-bar"><a class="lab-brand" aria-label="FR3K Field Lab home" href="/">FR3K<span>/</span><b>FIELD LAB</b></a>
 <div class="lab-links">${links.map(([href, name]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</div></div></nav>`;

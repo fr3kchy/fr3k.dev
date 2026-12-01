@@ -34,6 +34,16 @@
       "source": "/assets/films/:filename",
       "destination": "https://github.com/fr3kchy/fr3k.dev/releases/download/fr3k-films-120s-v1/:filename",
       "permanent": false
+    },
+    {
+      "source": "/crewworks",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/crewworks/",
+      "destination": "/projects/",
+      "permanent": true
     }
   ]
 }

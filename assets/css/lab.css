@@ -37,3 +37,11 @@
 .lab-links a:hover,.lab-links a[aria-current]{color:#78ff99;text-decoration-color:#72ff94}
 .lab-skip{background:#80ff98;color:#04120a}
 :focus-visible{outline-color:#81ffa1}
+
+/* Shared platform navigation across product, media, film and campaign entry points. */
+.lab-nav{background:#07110d;color:#e9f2ec;border-color:#263c34}
+.lab-bar{max-width:1280px}
+.lab-brand span{color:#82ffac}
+.lab-brand b{color:#b2c8b9}
+.lab-links a{color:#b6cbbe;letter-spacing:.035em;font:650 .79rem/1.4 ui-monospace,monospace}
+.lab-links a:hover,.lab-links a[aria-current]{color:#82ffac;text-decoration-color:#82ffac}

@@ -1,484 +1,8 @@
 {
   "schemaVersion": 1,
   "site": "https://fr3k.dev",
-  "description": "Curated product capabilities and evidence states. Runtime and repository signals are published separately in status.json.",
+  "description": "FR3K platform capability register: connected systems, evidence and distinct acceptance gates.",
   "projects": [
-    {
-      "id": "blackwave",
-      "route": "blackwave",
-      "name": "BLACKWAV3",
-      "category": "Distributed hardware · firmware · field communications",
-      "accent": "#54f3c6",
-      "headline": "A field network that earns every capability through evidence.",
-      "summary": "The hardware-facing FR3K fabric: firmware, target-specific builds, safe OTA, device identity, fleet operations, RF observation and resilient field communications across heterogeneous boards.",
-      "readiness": {
-        "state": "active-development",
-        "label": "Active development",
-        "detail": "The private monorepo contains device firmware, contracts, a local fleet bridge and WebUI, signed OTA policy, integration tests and release evidence. Hardware acceptance remains target-specific; a build is not a physical flash or field verification."
-      },
-      "capabilities": [
-        {
-          "name": "Heterogeneous device firmware",
-          "state": "implemented",
-          "description": "Canonical source tracks T-Deck Plus, T-Watch Ultra/S3, T-Embed CC1101, T-Deck Pro 4G, UniHiker K10, M5Stack Tab5, T-Display S3/K230 and PATHFINDER roles.",
-          "evidence": "Repository device map; each target still needs its own build and physical acceptance."
-        },
-        {
-          "name": "Fleet console and flash planning",
-          "state": "implemented",
-          "description": "A local bridge and WebUI generate target-specific configuration images and target-confirmed flash plans.",
-          "evidence": "Documented in the private source README; no public fleet-console deployment is asserted."
-        },
-        {
-          "name": "Signed OTA and rollback policy",
-          "state": "implemented",
-          "description": "Model-bound signed manifests, monotonic sequence checks, verified downloads, health checks and rollback paths.",
-          "evidence": "Source and policy contracts exist; physical rollout remains per-device."
-        },
-        {
-          "name": "Android companion",
-          "state": "in-development",
-          "description": "A mobile operations workbook consumes the canonical catalog and paired mobile projection rather than creating a second control plane.",
-          "evidence": "Android companion source and integration documentation are present."
-        },
-        {
-          "name": "RF, mesh and field acceptance",
-          "state": "not-tested",
-          "description": "Reticulum/PATHFINDER, SDR, LoRa and field measurements require real hardware observations and preserved evidence.",
-          "evidence": "No current field measurement or fleet-wide physical acceptance is claimed."
-        }
-      ],
-      "evidence": [
-        {
-          "label": "Source architecture",
-          "value": "Private firmware and management monorepo",
-          "state": "source-reported"
-        },
-        {
-          "label": "OTA safety model",
-          "value": "Signed, model-bound manifests and rollback documented",
-          "state": "implemented"
-        },
-        {
-          "label": "Physical fleet",
-          "value": "Per-target acceptance still open",
-          "state": "not-tested"
-        }
-      ],
-      "boundaries": [
-        "Discovery does not grant command authority; sensitive actions remain explicitly armed or approved.",
-        "A compiled image, successful flash, boot, OTA and physical field acceptance are separate gates.",
-        "The August 2026 build ledger is historical evidence, not current live fleet telemetry."
-      ],
-      "nextGate": "Complete repeatable build and physical acceptance receipts for each supported hardware target, then publish a reconciled release ledger.",
-      "source": {
-        "visibility": "private"
-      }
-    },
-    {
-      "id": "cortex",
-      "route": "cortex",
-      "name": "CORTEX",
-      "category": "Android control surface · Discord plugin · agent bridge",
-      "accent": "#8b83ff",
-      "headline": "Turn Discord on Android into a live FR3K control surface.",
-      "summary": "CORTEX is a Revenge plugin for Discord Android paired with a Termux companion daemon. It exposes context menus and /fr3k commands, routes events to services and agents, and bridges the phone to FR3K hardware and infrastructure.",
-      "readiness": {
-        "state": "test-device-build",
-        "label": "Test-device build · v0.1.0",
-        "detail": "The source README reports v0.1.0 running on Android test devices. Plugin, daemon and service-bus architecture are documented; this audit did not independently reconnect a device or verify every real backend action."
-      },
-      "capabilities": [
-        {
-          "name": "Revenge / Discord plugin",
-          "state": "source-reported",
-          "description": "JavaScript plugin with context menus, /fr3k command surface, settings page and lifecycle hooks.",
-          "evidence": "v0.1.0 source README and built plugin manifest."
-        },
-        {
-          "name": "Agent router and event bus",
-          "state": "implemented",
-          "description": "Plugin events route through an internal event bus and WebSocket service bus to the companion daemon.",
-          "evidence": "Architecture and component map in source README."
-        },
-        {
-          "name": "Termux companion daemon",
-          "state": "source-reported",
-          "description": "Python daemon exposes a service registry, job manager and task executor with simulated and real backends.",
-          "evidence": "Documented backends include Ollama, NanoVNA, tinySA, Reachy, BLACKWAVE, SDR, TTS and Hermes."
-        },
-        {
-          "name": "Android plugin delivery",
-          "state": "implemented",
-          "description": "HTTP server serves the plugin manifest and bundle; ADB reverse tunnelling bridges the Android app sandbox.",
-          "evidence": "Install and quick-start procedure documented in source README."
-        },
-        {
-          "name": "Real hardware actions",
-          "state": "not-tested",
-          "description": "A backend being listed does not prove that the corresponding instrument or device action is currently connected, authorised or verified.",
-          "evidence": "Per-backend runtime and physical acceptance remain required."
-        }
-      ],
-      "evidence": [
-        {
-          "label": "Version",
-          "value": "v0.1.0 source release",
-          "state": "source-reported"
-        },
-        {
-          "label": "Runtime",
-          "value": "Android test-device operation reported by repository",
-          "state": "source-reported"
-        },
-        {
-          "label": "Backend verification",
-          "value": "Not independently checked in this audit",
-          "state": "not-tested"
-        }
-      ],
-      "boundaries": [
-        "A simulated backend is not a hardware observation.",
-        "ADB reverse, Termux and Discord plugin permissions are explicit integration requirements.",
-        "CORTEX proposes and routes work; Fleet and device-side policy remain authoritative."
-      ],
-      "nextGate": "Capture a current Android test-device receipt and one independently verified end-to-end backend action.",
-      "source": {
-        "visibility": "private"
-      }
-    },
-    {
-      "id": "crewworks",
-      "route": "crewworks",
-      "name": "CREWWORKS DIGITAL",
-      "category": "Client website · conversion · crew recruitment",
-      "accent": "#ffbd6e",
-      "headline": "A clearer CrewWorks website, built to stand on its own.",
-      "summary": "An independently deployable Astro website transformation for CrewWorks: explain event workforce and production services, build trust, and create distinct client-enquiry and crew-recruitment journeys.",
-      "readiness": {
-        "state": "review-deployment",
-        "label": "Live review deployment",
-        "detail": "The review site is deployed at crewworks.vercel.app and key public routes return HTTP 200. It is a noindex review deployment, not an approved production cutover. The original crewworks.com.au domain and DNS remain unchanged; online forms stay disabled pending privacy, storage, sender and receipt acceptance."
-      },
-      "capabilities": [
-        {
-          "name": "Independent Astro website",
-          "state": "verified",
-          "description": "A responsive, separately deployable website with its own repository, deployment lifecycle and content system.",
-          "evidence": "Live review deployment returned HTTP 200 on the home, about, services and crew-request routes."
-        },
-        {
-          "name": "Client and crew journeys",
-          "state": "implemented",
-          "description": "Separate service discovery, client enquiry and crew recruitment information paths.",
-          "evidence": "Website strategy and specification define independent audiences and conversion paths."
-        },
-        {
-          "name": "Service and project storytelling",
-          "state": "implemented",
-          "description": "Structured service pages and project proof designed to communicate event workforce, operational management and production capabilities.",
-          "evidence": "Source strategy and content architecture."
-        },
-        {
-          "name": "Online intake",
-          "state": "blocked",
-          "description": "Forms remain disabled until secure storage, sender domain, destinations, privacy/retention controls and live receipt tests are configured.",
-          "evidence": "Explicit repository status and form runbook."
-        },
-        {
-          "name": "Deputy replacement integration",
-          "state": "not-in-scope",
-          "description": "The public website remains independent from the separate FR3K Operations application; future integration is optional and adapter-based.",
-          "evidence": "Independence ADR and repository boundary."
-        }
-      ],
-      "evidence": [
-        {
-          "label": "Review deployment",
-          "value": "crewworks.vercel.app · key routes HTTP 200",
-          "state": "verified"
-        },
-        {
-          "label": "Production domain",
-          "value": "Original domain and DNS not changed",
-          "state": "not-deployed"
-        },
-        {
-          "label": "Forms",
-          "value": "Disabled pending live receipt and privacy gates",
-          "state": "blocked"
-        }
-      ],
-      "boundaries": [
-        "No employee, applicant, roster, timesheet or payroll master data belongs in this website.",
-        "No unverified statistics, testimonials, certifications, client outcomes or coverage claims.",
-        "This website is not the FR3K Operations application."
-      ],
-      "nextGate": "Complete the form privacy/storage/sender configuration and live receipt tests; obtain approval before domain cutover.",
-      "source": {
-        "visibility": "private"
-      },
-      "links": [
-        {
-          "label": "Open review deployment",
-          "url": "https://crewworks.vercel.app"
-        }
-      ],
-      "runtimeChecks": [
-        {
-          "name": "review-site",
-          "url": "https://crewworks.vercel.app/",
-          "kind": "http"
-        }
-      ]
-    },
-    {
-      "id": "operations",
-      "route": "operations",
-      "name": "FR3K OPERATIONS",
-      "category": "Workforce · projects · finance · compliance",
-      "accent": "#63e6a8",
-      "headline": "One operational system. Every decision traceable.",
-      "summary": "An industry-agnostic, self-hostable operations platform for people, workforce, projects and financial preparation. Built to reduce fragmented administration without automating away human authority over payroll, payments or compliance decisions.",
-      "readiness": {
-        "state": "development-pilot",
-        "label": "Development pilot · acceptance incomplete",
-        "detail": "The connected CREW CENTRAL workspace, role-scoped modules, versioned records, review queues and company actions are implemented. The source evidence records a 118-test PostgreSQL suite and a browser acceptance journey. It is not production payroll software and is not certified compliant."
-      },
-      "capabilities": [
-        {
-          "name": "People and workforce",
-          "state": "implemented",
-          "description": "Employee and applicant records, effective-dated classification history, availability, rostering, attendance, leave and timesheets.",
-          "evidence": "Versioned records, role-scoped views, leave workflows and immutable timesheet manifests are documented in the current capability matrix."
-        },
-        {
-          "name": "Projects and delivery",
-          "state": "implemented",
-          "description": "Projects, tasks, dependencies, assignments, budgets and agent-job links in the same operational workspace.",
-          "evidence": "Connected dashboard and project/workspace module."
-        },
-        {
-          "name": "Payroll preparation and modelling",
-          "state": "implemented",
-          "description": "Wage estimates, PAYG and super projections, payroll-tax scenarios, labour-cost forecasts and reproducible calculation traces.",
-          "evidence": "Synthetic fixtures and mocked calculations; actual legal applicability and company rates still require independent review."
-        },
-        {
-          "name": "Xero handoff",
-          "state": "implemented",
-          "description": "Versioned OAuth vault, GET-only Accounting transport and opt-in draft-timesheet staging behind tenant allowlists and explicit mappings.",
-          "evidence": "Mocked OAuth and Payroll AU staging tests pass; no live tenant, credential or payroll eligibility has been verified."
-        },
-        {
-          "name": "Audit, data integrity and recovery",
-          "state": "verified",
-          "description": "Append-only audit events, encrypted import staging, versioned records, export outbox leases/fencing, backup and restore procedures.",
-          "evidence": "Source records 118 PostgreSQL tests and a guarded synthetic PostgreSQL restore rehearsal."
-        },
-        {
-          "name": "Production compliance and payroll finalisation",
-          "state": "blocked",
-          "description": "Award/PAYG/super/leave rule signoff, live vendor reconciliation, independent security/privacy review and production payroll acceptance remain open.",
-          "evidence": "No live Deputy/Xero interactions, ATO/STP capability or independent compliance certification is claimed."
-        }
-      ],
-      "evidence": [
-        {
-          "label": "Automated suite",
-          "value": "118 PostgreSQL tests passed in the 11 Nov source evidence",
-          "state": "verified"
-        },
-        {
-          "label": "Browser acceptance",
-          "value": "Authenticated desktop/mobile workflow passed in source evidence",
-          "state": "verified"
-        },
-        {
-          "label": "Production state",
-          "value": "Development pilot only · no production payroll",
-          "state": "blocked"
-        }
-      ],
-      "boundaries": [
-        "Core is industry-agnostic; award and sector rules must be versioned, sourced and independently reviewed.",
-        "No payroll finalisation, payment or lodgement without human approval.",
-        "A modelled payslip or synthetic golden total is not a legally verified payroll result."
-      ],
-      "nextGate": "Complete source-data completeness, legal rule and Xero tenant evidence, independent security/privacy review, production database controls and parallel payroll signoff.",
-      "source": {
-        "visibility": "private"
-      },
-      "links": [
-        {
-          "label": "Public architecture and progress brief",
-          "url": "https://github.com/fr3k-d3v/fr3k-operations"
-        }
-      ]
-    },
-    {
-      "id": "divine",
-      "route": "divine-arsenal",
-      "name": "DIVINE ARSENAL",
-      "category": "Astronomy · Hermetic research · local agent workbench",
-      "accent": "#d4a657",
-      "headline": "A local astronomical workbench with explicit precision boundaries.",
-      "summary": "A local-first astronomical and Hermetic research workbench with private birth profiles, deterministic timing calculations and project-scoped AI-agent configuration. Astronomical calculation and traditional interpretation are kept distinct.",
-      "readiness": {
-        "state": "experimental-validation",
-        "label": "Experimental X1 validation build",
-        "detail": "The source describes a working local dashboard and core calculations. The Omarchy audit ran 131 tests successfully. This is not production software or hosted SaaS; advanced charting, legal/security review and prediction claims remain out of scope."
-      },
-      "capabilities": [
-        {
-          "name": "Astronomical positions and lunar cycles",
-          "state": "verified",
-          "description": "Geocentric planetary longitudes, Moon phases and inferred retrograde motion using Astronomy Engine.",
-          "evidence": "131 local pytest tests passed; source identifies the astronomical engine and precision boundaries."
-        },
-        {
-          "name": "Planetary hours and lunar mansions",
-          "state": "verified",
-          "description": "Unequal planetary hours from sunrise to next sunrise with IANA timezone handling, plus a 28-interval lunar-mansion index.",
-          "evidence": "Local test suite passed; timezone and interval rules are documented."
-        },
-        {
-          "name": "Private profiles and uncertainty",
-          "state": "implemented",
-          "description": "Multiple local profiles, birthplace/current-location separation, private JSON export and explicit uncertainty for date-only births.",
-          "evidence": "Source README; personal data remain on the user's machine."
-        },
-        {
-          "name": "Agent configuration and read-only MCP",
-          "state": "implemented",
-          "description": "Goal-selected roles and project-scoped Hermes/Codex/OpenCode files, with read-only MCP tools and a generated preview.",
-          "evidence": "Source README and local test suite."
-        },
-        {
-          "name": "Planetary magic squares",
-          "state": "verified",
-          "description": "Math-verified 3×3 through 9×9 squares for traditional planetary associations.",
-          "evidence": "Source README and 131 passing tests."
-        },
-        {
-          "name": "Ascendant, houses and prediction",
-          "state": "not-implemented",
-          "description": "Exact houses, rectification and professional predictive/electional claims are not implemented or validated.",
-          "evidence": "Explicit project limitations."
-        }
-      ],
-      "evidence": [
-        {
-          "label": "Local test suite",
-          "value": "131 passed",
-          "state": "verified"
-        },
-        {
-          "label": "Runtime target",
-          "value": "Experimental X1 validation build",
-          "state": "source-reported"
-        },
-        {
-          "label": "Hosted SaaS",
-          "value": "Not production or hosted",
-          "state": "not-deployed"
-        }
-      ],
-      "boundaries": [
-        "Astronomy is calculation; Hermetic meaning is traditional interpretation, not a scientific prediction.",
-        "Date-only birth data carry explicit uncertainty; exact houses/Ascendant are not implemented.",
-        "Local API is not internet-authenticated and must remain bound to loopback."
-      ],
-      "nextGate": "Complete source-atlas and research-edition review, verify precision/edge cases independently, and keep the local API loopback-only until an authentication design is accepted.",
-      "source": {
-        "visibility": "public",
-        "repoUrl": "https://github.com/fr3k-d3v/divine-arsenal"
-      },
-      "links": [
-        {
-          "label": "Source repository",
-          "url": "https://github.com/fr3k-d3v/divine-arsenal"
-        }
-      ]
-    },
-    {
-      "id": "fieldops",
-      "route": "fieldops",
-      "name": "FIELDOPS",
-      "category": "Android field workstation · security · RF · evidence",
-      "accent": "#9bdc67",
-      "headline": "An Android field workstation with authority and evidence built in.",
-      "summary": "A modular Android-first field platform bringing together Linux runtimes, network and wireless inspection, USB, RF, device operations and structured evidence — without creating a second execution control plane.",
-      "readiness": {
-        "state": "android-alpha",
-        "label": "Android alpha · Fold3 smoke verified",
-        "detail": "The current local evidence records 52 JVM tests, debug and instrumentation APK builds, lint and manifest checks passing, plus one physical Galaxy Z Fold3 instrumentation smoke test. That device check proves package and launch-component availability only; UI interaction, PRoot and advanced radio/security modules remain unverified."
-      },
-      "capabilities": [
-        {
-          "name": "Android alpha shell and build",
-          "state": "verified",
-          "description": "Kotlin/Compose alpha compiles; debug and Android instrumentation APKs assemble; static manifest safety checks pass.",
-          "evidence": "52 JVM tests passed; Gradle test/build/lint successful."
-        },
-        {
-          "name": "Galaxy Z Fold3 package/launch smoke",
-          "state": "verified",
-          "description": "Both debug APKs installed on a physical Fold3 and the bounded instrumentation test passed.",
-          "evidence": "1 instrumentation test: OK; verifies package and launch-component availability only."
-        },
-        {
-          "name": "Linux / PRoot workstation",
-          "state": "not-implemented",
-          "description": "A rootless Linux runtime is a planned feature family; actual PRoot execution is explicitly not implemented.",
-          "evidence": "Current device evidence records PRoot as NOT_IMPLEMENTED."
-        },
-        {
-          "name": "Wi-Fi, BLE, network and web assessment",
-          "state": "planned",
-          "description": "Scoped discovery, BLE inspection, Nmap, HTTP/TLS and report adapters are planned behind explicit authorization.",
-          "evidence": "Master execution plan and quality gates; no intrusive testing is implied."
-        },
-        {
-          "name": "USB, SDR, LoRa and BLACKWAVE",
-          "state": "planned",
-          "description": "USB/OTG, RTL-SDR, LoRa and radio integrations require separate adapter and per-device hardware acceptance.",
-          "evidence": "No hardware support is inferred from compilation."
-        },
-        {
-          "name": "Fleet, Hermes and CORTEX integration",
-          "state": "planned",
-          "description": "Use the existing FR3K authority and job lifecycle for approved remote work; do not create a parallel control plane.",
-          "evidence": "Integration is in the architecture and execution plan."
-        }
-      ],
-      "evidence": [
-        {
-          "label": "JVM tests",
-          "value": "52 passed · 0 failures",
-          "state": "verified"
-        },
-        {
-          "label": "Fold3 instrumentation",
-          "value": "1 passed · package/launch only",
-          "state": "verified"
-        },
-        {
-          "label": "Advanced runtime",
-          "value": "PRoot and other device support not verified",
-          "state": "not-tested"
-        }
-      ],
-      "boundaries": [
-        "All security testing requires an authorized scope.",
-        "Build success does not imply device compatibility, exploit capability or radio support.",
-        "Consequential remote commands, device modification and RF transmission require applicable approval."
-      ],
-      "nextGate": "Expand from package/launch smoke to interactive UI and runtime tests, then verify each feature family on each named device independently.",
-      "source": {
-        "visibility": "private"
-      }
-    },
     {
       "id": "fleet",
       "route": "fleet",
@@ -580,158 +104,475 @@
           "url": "https://fleet.fr3k.dev/healthz",
           "kind": "http"
         }
-      ]
+      ],
+      "layer": "control"
     },
     {
-      "id": "fr3kc0d3r",
-      "route": "fr3kc0d3r",
-      "name": "FR3KC0D3R",
-      "category": "Local inference · model serving · GPU engineering",
-      "accent": "#f472ff",
-      "headline": "Private inference on hardware you control.",
-      "summary": "A local llama.cpp inference service tuned for the Omarchy RTX 3060 environment. The same local model endpoint can serve coding and agent workloads without forcing every prompt through a hosted provider.",
+      "id": "research-control",
+      "route": "research-control",
+      "name": "FR3K RESEARCH CONTROL",
+      "category": "Research · evidence · reuse",
+      "accent": "#80ffb0",
+      "headline": "A lab protocol that outlives any one model.",
+      "summary": "Public research coordination for hardware optimization, agent evaluation, compatibility and reproducible experiments. Preserve baselines, screen upstream candidates and route execution through Fleet.",
       "readiness": {
-        "state": "local-runtime-healthy",
-        "label": "Local runtime · healthy",
-        "detail": "The local llama.cpp server process is running on loopback at 127.0.0.1:8080 and its /health endpoint returned HTTP 200. The observed process is configured for a Qwen3 Coder 30B-A3B Instruct abliterated Q4_K_M model, 65,536 context and one generation slot. No public inference endpoint is exposed."
+        "state": "research-scaffold",
+        "label": "Public research record",
+        "detail": "Public source inspected on 1 December 2026; research protocols and experiment records exist. Runtime acceptance depends on the individual experiment."
       },
       "capabilities": [
         {
-          "name": "Local llama.cpp server",
-          "state": "verified",
-          "description": "Native CUDA llama-server provides a local OpenAI-compatible inference API on loopback.",
-          "evidence": "Observed running process and HTTP 200 /health response."
-        },
-        {
-          "name": "Qwen3 Coder 30B-A3B runtime",
-          "state": "source-reported",
-          "description": "The current process command line selects the quantized Qwen3 Coder 30B-A3B Instruct model.",
-          "evidence": "Runtime process configuration; authenticated inference request not performed in this audit."
-        },
-        {
-          "name": "GPU and memory tuning",
+          "name": "Experiment protocol",
           "state": "implemented",
-          "description": "CUDA offload, quantized KV cache, bounded prompt cache, one generation slot and idle model unload are configured.",
-          "evidence": "Local service README and observed process configuration."
+          "description": "Immutable baselines, comparison matrices and explicit acceptance gates.",
+          "evidence": "Public research playbook and experiment protocol."
         },
         {
-          "name": "Authenticated API boundary",
-          "state": "verified",
-          "description": "The model API rejects unauthenticated /v1/models requests; the health endpoint remains available for local supervision.",
-          "evidence": "Unauthenticated request returned HTTP 401; secret key was not read or exposed."
+          "name": "Candidate discovery",
+          "state": "implemented",
+          "description": "Screen upstream software, including low-visibility repositories, for compatible targets, licensing and useful evidence.",
+          "evidence": "Public candidate ledger and connection-layer plan."
         },
         {
-          "name": "Benchmark and multi-client optimisation",
-          "state": "in-development",
-          "description": "Resource-aware tuning and shared-client behaviour remain under active measurement.",
-          "evidence": "Local optimisation workstream; no current benchmark result is promoted here."
+          "name": "Inference evaluation",
+          "state": "source-reported",
+          "description": "Build and smoke-test alternative CPU, CUDA and Vulkan runtimes before claiming accepted inference.",
+          "evidence": "14 November Colibrì build and smoke-test record; DeepSeek inference was not accepted."
         }
       ],
       "evidence": [
         {
-          "label": "Health endpoint",
-          "value": "127.0.0.1:8080/health · HTTP 200",
-          "state": "verified"
-        },
-        {
-          "label": "Model server",
-          "value": "llama.cpp process observed running",
-          "state": "verified"
-        },
-        {
-          "label": "Public exposure",
-          "value": "Loopback binding only",
-          "state": "verified"
+          "label": "Public source",
+          "value": "Research protocols and dated experiment records",
+          "state": "implemented"
         }
       ],
       "boundaries": [
-        "The service is local-only; this page does not publish a private model endpoint or credentials.",
-        "A healthy process is not a completed inference benchmark.",
-        "Cloud fallback is not assumed; provider routing is a separate policy decision."
+        "A candidate is not an installed dependency.",
+        "Build and smoke tests do not establish useful model inference."
       ],
-      "nextGate": "Run a repeatable authenticated workload benchmark with latency, tokens/sec, VRAM, RAM, swap and failure evidence.",
+      "nextGate": "Publish repeatable benchmarks for accepted runtime candidates.",
       "source": {
-        "visibility": "private"
+        "visibility": "public",
+        "repoUrl": "https://github.com/fr3k-d3v/fr3k-research-control"
       },
-      "runtimeChecks": [
-        {
-          "name": "local-inference-health",
-          "url": "http://127.0.0.1:8080/health",
-          "kind": "http"
-        }
-      ]
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "control"
     },
     {
-      "id": "games",
-      "route": "games",
-      "name": "FR3K GAMES",
-      "category": "Interactive worlds · static game launcher",
-      "accent": "#ff6c9d",
-      "headline": "Small playable worlds, built as independent experiences.",
-      "summary": "A static game launcher that brings independently developed browser games together without modifying their original projects or sharing their local save state.",
+      "id": "pantheon",
+      "route": "pantheon",
+      "name": "DIGITAL PANTHEON",
+      "category": "Multi-agent review · bounded orchestration",
+      "accent": "#80ffb0",
+      "headline": "Many specialists. One authority.",
+      "summary": "Recovered multi-agent framework with 156 named identities, 72 reciprocal pairs, bounded workflow modes and independent review records. Advisory workers propose; Fleet remains the execution authority.",
       "readiness": {
         "state": "prototype",
-        "label": "Prototype launcher",
-        "detail": "The private source README identifies Cats and Guinea Pigs as current launcher entries. Desiree is a disabled coming-soon card. Production deployment and live verification are explicitly pending authorization."
+        "label": "Recovery candidate",
+        "detail": "Source README inspected 1 December: bounded Python advisory worker, read-only MCP and relationship dashboard. Production dispatch is not claimed."
       },
       "capabilities": [
         {
-          "name": "Static game launcher",
-          "state": "implemented",
-          "description": "A lightweight launcher serves independent game builds from static public paths.",
-          "evidence": "Source README and repository layout."
-        },
-        {
-          "name": "Cats game",
+          "name": "Identity registry",
           "state": "source-reported",
-          "description": "A current launcher entry with its own direct-launch screen parameter and save namespace.",
-          "evidence": "Source README; runtime playthrough not tested in this audit."
+          "description": "156 identities, 72 reciprocal pairs, six factions and 12 coordinators.",
+          "evidence": "Recovery inventory documented in source."
         },
         {
-          "name": "Guinea Pigs game",
+          "name": "Bounded workflows",
           "state": "source-reported",
-          "description": "A second independent launcher entry with a separate localStorage namespace.",
-          "evidence": "Source README; runtime playthrough not tested in this audit."
+          "description": "Sequential, parallel, pipeline, paired-review and swarm strategies with bounded concurrency.",
+          "evidence": "Advisory orchestration documented in source."
         },
         {
-          "name": "Desiree",
+          "name": "Review and execution separation",
+          "state": "source-reported",
+          "description": "Independent reviewer configuration; rejected or invalid review blocks progression.",
+          "evidence": "Source explicitly disallows model review from authorizing mutations."
+        },
+        {
+          "name": "Fleet integration",
           "state": "planned",
-          "description": "Disabled coming-soon card; not represented as a playable release.",
-          "evidence": "Source README."
-        },
-        {
-          "name": "Production hosting",
-          "state": "blocked",
-          "description": "The target Vercel production deployment and live verification are pending authorization.",
-          "evidence": "Explicit source README gate."
+          "description": "Route approved work through the authoritative job ledger.",
+          "evidence": "Production dispatch and externally enforced fencing remain acceptance gates."
         }
       ],
       "evidence": [
         {
-          "label": "Current catalogue",
-          "value": "Cats + Guinea Pigs; Desiree disabled",
+          "label": "Recovery record",
+          "value": "156 identities; 72 reciprocal pairs — source-reported",
+          "state": "source-reported"
+        }
+      ],
+      "boundaries": [
+        "The names are descriptive labels, not supernatural authority.",
+        "Fixture tests are simulations. No production action adapter is claimed."
+      ],
+      "nextGate": "Integrate the stable Fleet job schema and independently test review, fencing and failure behavior.",
+      "source": {
+        "visibility": "private"
+      },
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "control"
+    },
+    {
+      "id": "reverse-engineering",
+      "route": "reverse-engineering",
+      "name": "FR3K REVERSE ENGINEERING",
+      "category": "Local analysis engine · binary research · evidence",
+      "accent": "#ff985e",
+      "headline": "Understand complex binaries without executing the target.",
+      "summary": "The Universal Reverse Engineering Engine (URE) is a local, evidence-first analysis service for file identification, Android DEX/APK structure, ELF metadata and isolated specialist analyzers with preserved raw evidence.",
+      "readiness": {
+        "state": "local-release-acceptance",
+        "label": "Local release acceptance passed · PR draft",
+        "detail": "The Omarchy run completed 168 tests and the release verifier passed: sdist/wheel build, clean-target install, package-data and CLI smoke. A real Bubblewrap probe confirmed non-root isolation, hidden host home, read-only input, blocked network and writable output. PR #28 remains draft and unmerged."
+      },
+      "capabilities": [
+        {
+          "name": "APK, DEX and ELF intake",
+          "state": "verified",
+          "description": "Conservative file classification, Android DEX structural parsing and bounded ELF metadata extraction.",
+          "evidence": "Owned APK/DEX/ELF fixtures and 168 passing tests."
+        },
+        {
+          "name": "Specialist analyzer adapters",
+          "state": "verified",
+          "description": "Versioned OBSERVE-only adapters for Ghidra, JADX, Binwalk, radare2, Unblob and Kaitai.",
+          "evidence": "Owned fixtures passed through the final installed wheel."
+        },
+        {
+          "name": "Isolated worker sandbox",
+          "state": "verified",
+          "description": "Bubblewrap workers run non-root with read-only inputs, blocked network and bounded writable output.",
+          "evidence": "Actual isolation probe recorded in release verification."
+        },
+        {
+          "name": "Evidence store and replayable reports",
+          "state": "implemented",
+          "description": "Single SQLite job authority, content-addressed raw evidence, scheduler and reproducible analysis reports.",
+          "evidence": "Source architecture and regression tests."
+        },
+        {
+          "name": "Real-world corpus and redistribution",
+          "state": "not-tested",
+          "description": "Representative authorized corpora, independent result oracles, transitive licensing/SBOM clearance and second-host reproducibility remain open.",
+          "evidence": "Explicit PR #28 remaining gates."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Local test suite",
+          "value": "168 passed · 0 failures",
+          "state": "verified"
+        },
+        {
+          "label": "Package release check",
+          "value": "Wheel + sdist + installed CLI smoke passed",
+          "state": "verified"
+        },
+        {
+          "label": "GitHub review",
+          "value": "PR #28 open draft · not merged",
+          "state": "in-development"
+        }
+      ],
+      "boundaries": [
+        "Analysis is OBSERVE-only; target binaries are not executed.",
+        "Owned fixtures do not certify accuracy on arbitrary real-world samples.",
+        "External analyzer licences and redistribution rights require clearance."
+      ],
+      "nextGate": "Validate against an authorized representative corpus with independent oracles, finish SBOM/licensing review and reproduce on a second host.",
+      "source": {
+        "visibility": "private"
+      },
+      "layer": "control"
+    },
+    {
+      "id": "evidence-lens",
+      "route": "evidence-lens",
+      "name": "EVIDENCE LENS",
+      "category": "Fact-checking · source verification · browser signals",
+      "accent": "#53e8df",
+      "headline": "Verify the claim before amplifying the conclusion.",
+      "summary": "An evidence-first fact-checking desk and browser extension, built alongside the Agent Fr3k local desktop agent interface. It separates factual verdicts from rhetoric signals and preserves the source evidence behind each assessment.",
+      "readiness": {
+        "state": "implemented-not-tested",
+        "label": "Source implementation present · tests not run",
+        "detail": "The local source tree includes a React/TypeScript/Bun desktop agent interface, Claude Agent SDK integration, persistent sessions, multi-provider configuration, a structured fact-check API and a browser extension. Bun was unavailable in the Omarchy shell during this audit, so tests and typecheck were not run."
+      },
+      "capabilities": [
+        {
+          "name": "Atomic claim extraction",
+          "state": "implemented",
+          "description": "The fact-check API decomposes supplied text into atomic claims and returns bounded verdict categories.",
+          "evidence": "Local README documents POST /api/fact-check and verdict schema."
+        },
+        {
+          "name": "Source-backed evidence checks",
+          "state": "implemented",
+          "description": "Evidence records require URL, exact quote, title, claim and retrieval timestamp before they can support a verdict.",
+          "evidence": "Fact-checker source documentation."
+        },
+        {
+          "name": "Bullshit Signals extension",
+          "state": "implemented",
+          "description": "Browser extension surfaces explainable rhetorical signals separately from factual verdicts.",
+          "evidence": "Local README and extension test entrypoint."
+        },
+        {
+          "name": "Agent Fr3k desktop workspace",
+          "state": "implemented",
+          "description": "React chat UI, Claude Agent SDK, specialized sub-agents, MCP integration, WebSocket streaming and SQLite session persistence.",
+          "evidence": "Source README and package scripts."
+        },
+        {
+          "name": "Build and test acceptance",
+          "state": "not-tested",
+          "description": "Bun test, typecheck, build and browser-extension acceptance were not run in this audit because Bun was not available in PATH.",
+          "evidence": "Audit environment observation."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Source tree",
+          "value": "140 tracked files · fact-check and extension code present",
           "state": "source-reported"
         },
         {
-          "label": "Build verification",
-          "value": "Not run in this audit",
+          "label": "Automated tests",
+          "value": "Not run · Bun unavailable in audit shell",
           "state": "not-tested"
         },
         {
           "label": "Production deployment",
-          "value": "Pending authorization",
-          "state": "blocked"
+          "value": "Not verified",
+          "state": "not-deployed"
         }
       ],
       "boundaries": [
-        "Game source snapshots do not replace or rewrite original development projects.",
-        "Each title retains its own save key and launch contract.",
-        "No production deployment is claimed."
+        "A verdict is limited by the supplied evidence; insufficient evidence is a valid outcome.",
+        "Rhetoric analysis is not a factual verdict.",
+        "Local storage and provider API calls have distinct privacy boundaries."
       ],
-      "nextGate": "Run each game's documented npm verification, inspect the launcher in-browser and obtain production deployment authorization.",
+      "nextGate": "Install or activate the pinned Bun toolchain, run tests/typecheck/build, then verify fact-check API and extension behaviour against synthetic fixtures.",
       "source": {
         "visibility": "private"
-      }
+      },
+      "layer": "control"
+    },
+    {
+      "id": "blackwave",
+      "route": "blackwave",
+      "name": "BLACKWAV3",
+      "category": "Distributed hardware · firmware · field communications",
+      "accent": "#54f3c6",
+      "headline": "A field network that earns every capability through evidence.",
+      "summary": "The hardware-facing FR3K fabric: firmware, target-specific builds, safe OTA, device identity, fleet operations, RF observation and resilient field communications across heterogeneous boards.",
+      "readiness": {
+        "state": "active-development",
+        "label": "Active development",
+        "detail": "The private monorepo contains device firmware, contracts, a local fleet bridge and WebUI, signed OTA policy, integration tests and release evidence. Hardware acceptance remains target-specific; a build is not a physical flash or field verification."
+      },
+      "capabilities": [
+        {
+          "name": "Heterogeneous device firmware",
+          "state": "implemented",
+          "description": "Canonical source tracks T-Deck Plus, T-Watch Ultra/S3, T-Embed CC1101, T-Deck Pro 4G, UniHiker K10, M5Stack Tab5, T-Display S3/K230 and PATHFINDER roles.",
+          "evidence": "Repository device map; each target still needs its own build and physical acceptance."
+        },
+        {
+          "name": "Fleet console and flash planning",
+          "state": "implemented",
+          "description": "A local bridge and WebUI generate target-specific configuration images and target-confirmed flash plans.",
+          "evidence": "Documented in the private source README; no public fleet-console deployment is asserted."
+        },
+        {
+          "name": "Signed OTA and rollback policy",
+          "state": "implemented",
+          "description": "Model-bound signed manifests, monotonic sequence checks, verified downloads, health checks and rollback paths.",
+          "evidence": "Source and policy contracts exist; physical rollout remains per-device."
+        },
+        {
+          "name": "Android companion",
+          "state": "in-development",
+          "description": "A mobile operations workbook consumes the canonical catalog and paired mobile projection rather than creating a second control plane.",
+          "evidence": "Android companion source and integration documentation are present."
+        },
+        {
+          "name": "RF, mesh and field acceptance",
+          "state": "not-tested",
+          "description": "Reticulum/PATHFINDER, SDR, LoRa and field measurements require real hardware observations and preserved evidence.",
+          "evidence": "No current field measurement or fleet-wide physical acceptance is claimed."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Source architecture",
+          "value": "Private firmware and management monorepo",
+          "state": "source-reported"
+        },
+        {
+          "label": "OTA safety model",
+          "value": "Signed, model-bound manifests and rollback documented",
+          "state": "implemented"
+        },
+        {
+          "label": "Physical fleet",
+          "value": "Per-target acceptance still open",
+          "state": "not-tested"
+        }
+      ],
+      "boundaries": [
+        "Discovery does not grant command authority; sensitive actions remain explicitly armed or approved.",
+        "A compiled image, successful flash, boot, OTA and physical field acceptance are separate gates.",
+        "The August 2026 build ledger is historical evidence, not current live fleet telemetry."
+      ],
+      "nextGate": "Complete repeatable build and physical acceptance receipts for each supported hardware target, then publish a reconciled release ledger.",
+      "source": {
+        "visibility": "private"
+      },
+      "layer": "edge"
+    },
+    {
+      "id": "fieldops",
+      "route": "fieldops",
+      "name": "FIELDOPS",
+      "category": "Android field workstation · security · RF · evidence",
+      "accent": "#9bdc67",
+      "headline": "An Android field workstation with authority and evidence built in.",
+      "summary": "A modular Android-first field platform bringing together Linux runtimes, network and wireless inspection, USB, RF, device operations and structured evidence — without creating a second execution control plane.",
+      "readiness": {
+        "state": "android-alpha",
+        "label": "Android alpha · Fold3 smoke verified",
+        "detail": "The current local evidence records 52 JVM tests, debug and instrumentation APK builds, lint and manifest checks passing, plus one physical Galaxy Z Fold3 instrumentation smoke test. That device check proves package and launch-component availability only; UI interaction, PRoot and advanced radio/security modules remain unverified."
+      },
+      "capabilities": [
+        {
+          "name": "Android alpha shell and build",
+          "state": "verified",
+          "description": "Kotlin/Compose alpha compiles; debug and Android instrumentation APKs assemble; static manifest safety checks pass.",
+          "evidence": "52 JVM tests passed; Gradle test/build/lint successful."
+        },
+        {
+          "name": "Galaxy Z Fold3 package/launch smoke",
+          "state": "verified",
+          "description": "Both debug APKs installed on a physical Fold3 and the bounded instrumentation test passed.",
+          "evidence": "1 instrumentation test: OK; verifies package and launch-component availability only."
+        },
+        {
+          "name": "Linux / PRoot workstation",
+          "state": "not-implemented",
+          "description": "A rootless Linux runtime is a planned feature family; actual PRoot execution is explicitly not implemented.",
+          "evidence": "Current device evidence records PRoot as NOT_IMPLEMENTED."
+        },
+        {
+          "name": "Wi-Fi, BLE, network and web assessment",
+          "state": "planned",
+          "description": "Scoped discovery, BLE inspection, Nmap, HTTP/TLS and report adapters are planned behind explicit authorization.",
+          "evidence": "Master execution plan and quality gates; no intrusive testing is implied."
+        },
+        {
+          "name": "USB, SDR, LoRa and BLACKWAVE",
+          "state": "planned",
+          "description": "USB/OTG, RTL-SDR, LoRa and radio integrations require separate adapter and per-device hardware acceptance.",
+          "evidence": "No hardware support is inferred from compilation."
+        },
+        {
+          "name": "Fleet, Hermes and CORTEX integration",
+          "state": "planned",
+          "description": "Use the existing FR3K authority and job lifecycle for approved remote work; do not create a parallel control plane.",
+          "evidence": "Integration is in the architecture and execution plan."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "JVM tests",
+          "value": "52 passed · 0 failures",
+          "state": "verified"
+        },
+        {
+          "label": "Fold3 instrumentation",
+          "value": "1 passed · package/launch only",
+          "state": "verified"
+        },
+        {
+          "label": "Advanced runtime",
+          "value": "PRoot and other device support not verified",
+          "state": "not-tested"
+        }
+      ],
+      "boundaries": [
+        "All security testing requires an authorized scope.",
+        "Build success does not imply device compatibility, exploit capability or radio support.",
+        "Consequential remote commands, device modification and RF transmission require applicable approval."
+      ],
+      "nextGate": "Expand from package/launch smoke to interactive UI and runtime tests, then verify each feature family on each named device independently.",
+      "source": {
+        "visibility": "private"
+      },
+      "layer": "edge"
+    },
+    {
+      "id": "mobile-ai",
+      "route": "mobile-ai",
+      "name": "FR3K MOBILE AI",
+      "category": "Android · local inference · edge computing",
+      "accent": "#4ad9ff",
+      "headline": "A serious AI node in your pocket.",
+      "summary": "Research and engineering on the REDMAGIC 11S Pro: on-device language models, accelerated inference, local generation, screen observation, speech and governed device control. Delegate heavy jobs rather than pretend a phone is a datacenter.",
+      "readiness": {
+        "state": "experimental-validation",
+        "label": "Handset research · measured generation",
+        "detail": "Handset baseline documented 17 November; a measured on-device Nightmare image render is recorded separately in AI Forge. Current language-model, root and thermal performance require a fresh benchmark."
+      },
+      "capabilities": [
+        {
+          "name": "Handset instrumentation",
+          "state": "source-reported",
+          "description": "Inspect exact hardware, Android runtime and permitted device interfaces.",
+          "evidence": "17 November handset baseline."
+        },
+        {
+          "name": "Local model inference",
+          "state": "in-development",
+          "description": "Evaluate quantized language models and accelerator paths on mobile hardware.",
+          "evidence": "Research track; throughput and sustained thermal results require current measurement."
+        },
+        {
+          "name": "Local image generation",
+          "state": "source-reported",
+          "description": "On-device image generation through a measured Nightmare run.",
+          "evidence": "AI Forge records a completed 512×512 render. See AI Forge for the precise scope."
+        },
+        {
+          "name": "Mobile orchestration",
+          "state": "in-development",
+          "description": "Connect local sensing, speech and Android control to Fleet.",
+          "evidence": "Integration architecture; per-device authorization and postconditions remain separate."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Measured generation",
+          "value": "See AI Forge for the recorded on-device render",
+          "state": "source-reported"
+        }
+      ],
+      "boundaries": [
+        "No current 35B throughput, NPU acceleration or root state is asserted.",
+        "No private device identifiers, firmware dumps or credentials are published."
+      ],
+      "nextGate": "Run reproducible prompt, context, power and thermal benchmarks on the current handset.",
+      "source": {
+        "visibility": "private"
+      },
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "edge"
     },
     {
       "id": "hud",
@@ -816,79 +657,292 @@
           "label": "Source repository",
           "url": "https://github.com/fr3k-d3v/fr3k-hud"
         }
-      ]
+      ],
+      "layer": "edge"
     },
     {
-      "id": "reverse-engineering",
-      "route": "reverse-engineering",
-      "name": "FR3K REVERSE ENGINEERING",
-      "category": "Local analysis engine · binary research · evidence",
-      "accent": "#ff985e",
-      "headline": "Understand complex binaries without executing the target.",
-      "summary": "The Universal Reverse Engineering Engine (URE) is a local, evidence-first analysis service for file identification, Android DEX/APK structure, ELF metadata and isolated specialist analyzers with preserved raw evidence.",
+      "id": "cortex",
+      "route": "cortex",
+      "name": "CORTEX",
+      "category": "Android control surface · Discord plugin · agent bridge",
+      "accent": "#8b83ff",
+      "headline": "Turn Discord on Android into a live FR3K control surface.",
+      "summary": "CORTEX is a Revenge plugin for Discord Android paired with a Termux companion daemon. It exposes context menus and /fr3k commands, routes events to services and agents, and bridges the phone to FR3K hardware and infrastructure.",
       "readiness": {
-        "state": "local-release-acceptance",
-        "label": "Local release acceptance passed · PR draft",
-        "detail": "The Omarchy run completed 168 tests and the release verifier passed: sdist/wheel build, clean-target install, package-data and CLI smoke. A real Bubblewrap probe confirmed non-root isolation, hidden host home, read-only input, blocked network and writable output. PR #28 remains draft and unmerged."
+        "state": "test-device-build",
+        "label": "Test-device build · v0.1.0",
+        "detail": "The source README reports v0.1.0 running on Android test devices. Plugin, daemon and service-bus architecture are documented; this audit did not independently reconnect a device or verify every real backend action."
       },
       "capabilities": [
         {
-          "name": "APK, DEX and ELF intake",
-          "state": "verified",
-          "description": "Conservative file classification, Android DEX structural parsing and bounded ELF metadata extraction.",
-          "evidence": "Owned APK/DEX/ELF fixtures and 168 passing tests."
+          "name": "Revenge / Discord plugin",
+          "state": "source-reported",
+          "description": "JavaScript plugin with context menus, /fr3k command surface, settings page and lifecycle hooks.",
+          "evidence": "v0.1.0 source README and built plugin manifest."
         },
         {
-          "name": "Specialist analyzer adapters",
-          "state": "verified",
-          "description": "Versioned OBSERVE-only adapters for Ghidra, JADX, Binwalk, radare2, Unblob and Kaitai.",
-          "evidence": "Owned fixtures passed through the final installed wheel."
-        },
-        {
-          "name": "Isolated worker sandbox",
-          "state": "verified",
-          "description": "Bubblewrap workers run non-root with read-only inputs, blocked network and bounded writable output.",
-          "evidence": "Actual isolation probe recorded in release verification."
-        },
-        {
-          "name": "Evidence store and replayable reports",
+          "name": "Agent router and event bus",
           "state": "implemented",
-          "description": "Single SQLite job authority, content-addressed raw evidence, scheduler and reproducible analysis reports.",
-          "evidence": "Source architecture and regression tests."
+          "description": "Plugin events route through an internal event bus and WebSocket service bus to the companion daemon.",
+          "evidence": "Architecture and component map in source README."
         },
         {
-          "name": "Real-world corpus and redistribution",
+          "name": "Termux companion daemon",
+          "state": "source-reported",
+          "description": "Python daemon exposes a service registry, job manager and task executor with simulated and real backends.",
+          "evidence": "Documented backends include Ollama, NanoVNA, tinySA, Reachy, BLACKWAVE, SDR, TTS and Hermes."
+        },
+        {
+          "name": "Android plugin delivery",
+          "state": "implemented",
+          "description": "HTTP server serves the plugin manifest and bundle; ADB reverse tunnelling bridges the Android app sandbox.",
+          "evidence": "Install and quick-start procedure documented in source README."
+        },
+        {
+          "name": "Real hardware actions",
           "state": "not-tested",
-          "description": "Representative authorized corpora, independent result oracles, transitive licensing/SBOM clearance and second-host reproducibility remain open.",
-          "evidence": "Explicit PR #28 remaining gates."
+          "description": "A backend being listed does not prove that the corresponding instrument or device action is currently connected, authorised or verified.",
+          "evidence": "Per-backend runtime and physical acceptance remain required."
         }
       ],
       "evidence": [
         {
-          "label": "Local test suite",
-          "value": "168 passed · 0 failures",
-          "state": "verified"
+          "label": "Version",
+          "value": "v0.1.0 source release",
+          "state": "source-reported"
         },
         {
-          "label": "Package release check",
-          "value": "Wheel + sdist + installed CLI smoke passed",
-          "state": "verified"
+          "label": "Runtime",
+          "value": "Android test-device operation reported by repository",
+          "state": "source-reported"
         },
         {
-          "label": "GitHub review",
-          "value": "PR #28 open draft · not merged",
-          "state": "in-development"
+          "label": "Backend verification",
+          "value": "Not independently checked in this audit",
+          "state": "not-tested"
         }
       ],
       "boundaries": [
-        "Analysis is OBSERVE-only; target binaries are not executed.",
-        "Owned fixtures do not certify accuracy on arbitrary real-world samples.",
-        "External analyzer licences and redistribution rights require clearance."
+        "A simulated backend is not a hardware observation.",
+        "ADB reverse, Termux and Discord plugin permissions are explicit integration requirements.",
+        "CORTEX proposes and routes work; Fleet and device-side policy remain authoritative."
       ],
-      "nextGate": "Validate against an authorized representative corpus with independent oracles, finish SBOM/licensing review and reproduce on a second host.",
+      "nextGate": "Capture a current Android test-device receipt and one independently verified end-to-end backend action.",
       "source": {
         "visibility": "private"
-      }
+      },
+      "layer": "edge"
+    },
+    {
+      "id": "xiaozhi-claw",
+      "route": "xiaozhi-claw",
+      "name": "XIAOZHI × CLAW",
+      "category": "Voice agents · device tools · durable orchestration",
+      "accent": "#ff6c9d",
+      "headline": "Voice sessions that delegate work without losing control.",
+      "summary": "A private integration track connecting the existing Xiaozhi voice server to structured tool adapters, an authoritative agent gateway and specialist Hermes, PicoClaw, Fleet and ESP-Claw workers.",
+      "readiness": {
+        "state": "staged-integration",
+        "label": "Staged integration · no production rollout",
+        "detail": "The V3 gateway work was published as PR #51 with 22 local unit tests reported passing, then closed without merge. The PR explicitly records live inference, GPU cancellation, real streaming, service restart and second-device Tailscale acceptance as NOT TESTED. Production mutations require operator approval."
+      },
+      "capabilities": [
+        {
+          "name": "Structured voice-to-tool adapter",
+          "state": "implemented",
+          "description": "A voice request is converted into a structured tool request rather than letting speech directly execute arbitrary commands.",
+          "evidence": "PR #51 source summary and architecture notes."
+        },
+        {
+          "name": "Authoritative agent gateway",
+          "state": "implemented",
+          "description": "The intended architecture centralises authorization, durable job IDs, progress/result streaming and memory.",
+          "evidence": "Repository architecture; complete production path not yet verified."
+        },
+        {
+          "name": "Specialist worker integration",
+          "state": "in-development",
+          "description": "Hermes, PicoClaw, Fleet MCP, ESP-Claw and research workers are integration targets behind one orchestrator.",
+          "evidence": "Source architecture and current work register."
+        },
+        {
+          "name": "Leases, fencing and terminal states",
+          "state": "in-development",
+          "description": "Idempotent jobs, leases, fencing, explicit approval and immutable terminal states are required integration contracts.",
+          "evidence": "Architecture and PR work; end-to-end production behaviour remains untested."
+        },
+        {
+          "name": "Production voice and device execution",
+          "state": "not-tested",
+          "description": "Live inference, GPU abort, real streaming, service restart, second-device access and physical actions are not accepted.",
+          "evidence": "Explicit NOT TESTED list in PR #51."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Gateway branch tests",
+          "value": "22 passed in PR #51 record",
+          "state": "source-reported"
+        },
+        {
+          "label": "Review state",
+          "value": "PR #51 closed · not merged",
+          "state": "blocked"
+        },
+        {
+          "label": "Production rollout",
+          "value": "Not authorised / not verified",
+          "state": "not-deployed"
+        }
+      ],
+      "boundaries": [
+        "Voice-session lifetime must not own or expire durable background jobs.",
+        "One authoritative orchestrator; specialist workers do not acquire extra authority.",
+        "A voice response is not proof that a remote action succeeded; verify the postcondition."
+      ],
+      "nextGate": "Reconcile the closed PR into an approved branch, then test real streaming, GPU cancellation, restart recovery and second-device access under explicit approval.",
+      "source": {
+        "visibility": "private"
+      },
+      "layer": "edge"
+    },
+    {
+      "id": "sentience",
+      "route": "sentience",
+      "name": "FR3K SENTIENCE",
+      "category": "AI-native Android · persistent companion",
+      "accent": "#bdabff",
+      "headline": "One intelligence. Multiple interfaces.",
+      "summary": "A unified local-first companion environment bringing persistent overlays, voice, vision, character studio, generation, virtual worlds, memory and authorized delegated actions together. Android first; desktop and TV are intended extensions.",
+      "readiness": {
+        "state": "in-development",
+        "label": "Integration research and development",
+        "detail": "Private engineering workspace established 24 November. Source describes Live, Studio, Forge, World, Social and Command; this is not proof that the complete environment is released."
+      },
+      "capabilities": [
+        {
+          "name": "Persistent runtime",
+          "state": "in-development",
+          "description": "Shared local memory, voice, vision and character state across experiences.",
+          "evidence": "Engineering architecture and integration scope."
+        },
+        {
+          "name": "Live and Studio",
+          "state": "in-development",
+          "description": "Floating characters and editable 3D appearances, connected through a shared asset pipeline.",
+          "evidence": "Existing overlay and character studio workstreams; unified physical acceptance outstanding."
+        },
+        {
+          "name": "World and Social",
+          "state": "planned",
+          "description": "Separate simulated worlds from explicitly authorized official social integrations.",
+          "evidence": "Source design; no live account integration claimed."
+        },
+        {
+          "name": "Command",
+          "state": "in-development",
+          "description": "Capability-aware actions through Fleet and permission-aware phone controls.",
+          "evidence": "Design preserves a single authoritative execution plane."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Engineering architecture",
+          "value": "Integration workspace established 24 November 2026",
+          "state": "source-reported"
+        }
+      ],
+      "boundaries": [
+        "A shared architecture is not a deployed Android environment.",
+        "Simulated activity must never be represented as real social activity."
+      ],
+      "nextGate": "Verify one signed Android build with persistent state, offline voice, avatar rendering and a bounded Fleet job.",
+      "source": {
+        "visibility": "private"
+      },
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "intelligence"
+    },
+    {
+      "id": "fr3kc0d3r",
+      "route": "fr3kc0d3r",
+      "name": "FR3KC0D3R",
+      "category": "Local inference · model serving · GPU engineering",
+      "accent": "#f472ff",
+      "headline": "Private inference on hardware you control.",
+      "summary": "A local llama.cpp inference service tuned for the Omarchy RTX 3060 environment. The same local model endpoint can serve coding and agent workloads without forcing every prompt through a hosted provider.",
+      "readiness": {
+        "state": "local-runtime-healthy",
+        "label": "Local runtime · healthy",
+        "detail": "The local llama.cpp server process is running on loopback at 127.0.0.1:8080 and its /health endpoint returned HTTP 200. The observed process is configured for a Qwen3 Coder 30B-A3B Instruct abliterated Q4_K_M model, 65,536 context and one generation slot. No public inference endpoint is exposed."
+      },
+      "capabilities": [
+        {
+          "name": "Local llama.cpp server",
+          "state": "verified",
+          "description": "Native CUDA llama-server provides a local OpenAI-compatible inference API on loopback.",
+          "evidence": "Observed running process and HTTP 200 /health response."
+        },
+        {
+          "name": "Qwen3 Coder 30B-A3B runtime",
+          "state": "source-reported",
+          "description": "The current process command line selects the quantized Qwen3 Coder 30B-A3B Instruct model.",
+          "evidence": "Runtime process configuration; authenticated inference request not performed in this audit."
+        },
+        {
+          "name": "GPU and memory tuning",
+          "state": "implemented",
+          "description": "CUDA offload, quantized KV cache, bounded prompt cache, one generation slot and idle model unload are configured.",
+          "evidence": "Local service README and observed process configuration."
+        },
+        {
+          "name": "Authenticated API boundary",
+          "state": "verified",
+          "description": "The model API rejects unauthenticated /v1/models requests; the health endpoint remains available for local supervision.",
+          "evidence": "Unauthenticated request returned HTTP 401; secret key was not read or exposed."
+        },
+        {
+          "name": "Benchmark and multi-client optimisation",
+          "state": "in-development",
+          "description": "Resource-aware tuning and shared-client behaviour remain under active measurement.",
+          "evidence": "Local optimisation workstream; no current benchmark result is promoted here."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Health endpoint",
+          "value": "127.0.0.1:8080/health · HTTP 200",
+          "state": "verified"
+        },
+        {
+          "label": "Model server",
+          "value": "llama.cpp process observed running",
+          "state": "verified"
+        },
+        {
+          "label": "Public exposure",
+          "value": "Loopback binding only",
+          "state": "verified"
+        }
+      ],
+      "boundaries": [
+        "The service is local-only; this page does not publish a private model endpoint or credentials.",
+        "A healthy process is not a completed inference benchmark.",
+        "Cloud fallback is not assumed; provider routing is a separate policy decision."
+      ],
+      "nextGate": "Run a repeatable authenticated workload benchmark with latency, tokens/sec, VRAM, RAM, swap and failure evidence.",
+      "source": {
+        "visibility": "private"
+      },
+      "runtimeChecks": [
+        {
+          "name": "local-inference-health",
+          "url": "http://127.0.0.1:8080/health",
+          "kind": "http"
+        }
+      ],
+      "layer": "intelligence"
     },
     {
       "id": "voice-studio",
@@ -967,79 +1021,8 @@
           "url": "http://127.0.0.1:8092/health",
           "kind": "http"
         }
-      ]
-    },
-    {
-      "id": "xiaozhi-claw",
-      "route": "xiaozhi-claw",
-      "name": "XIAOZHI × CLAW",
-      "category": "Voice agents · device tools · durable orchestration",
-      "accent": "#ff6c9d",
-      "headline": "Voice sessions that delegate work without losing control.",
-      "summary": "A private integration track connecting the existing Xiaozhi voice server to structured tool adapters, an authoritative agent gateway and specialist Hermes, PicoClaw, Fleet and ESP-Claw workers.",
-      "readiness": {
-        "state": "staged-integration",
-        "label": "Staged integration · no production rollout",
-        "detail": "The V3 gateway work was published as PR #51 with 22 local unit tests reported passing, then closed without merge. The PR explicitly records live inference, GPU cancellation, real streaming, service restart and second-device Tailscale acceptance as NOT TESTED. Production mutations require operator approval."
-      },
-      "capabilities": [
-        {
-          "name": "Structured voice-to-tool adapter",
-          "state": "implemented",
-          "description": "A voice request is converted into a structured tool request rather than letting speech directly execute arbitrary commands.",
-          "evidence": "PR #51 source summary and architecture notes."
-        },
-        {
-          "name": "Authoritative agent gateway",
-          "state": "implemented",
-          "description": "The intended architecture centralises authorization, durable job IDs, progress/result streaming and memory.",
-          "evidence": "Repository architecture; complete production path not yet verified."
-        },
-        {
-          "name": "Specialist worker integration",
-          "state": "in-development",
-          "description": "Hermes, PicoClaw, Fleet MCP, ESP-Claw and research workers are integration targets behind one orchestrator.",
-          "evidence": "Source architecture and current work register."
-        },
-        {
-          "name": "Leases, fencing and terminal states",
-          "state": "in-development",
-          "description": "Idempotent jobs, leases, fencing, explicit approval and immutable terminal states are required integration contracts.",
-          "evidence": "Architecture and PR work; end-to-end production behaviour remains untested."
-        },
-        {
-          "name": "Production voice and device execution",
-          "state": "not-tested",
-          "description": "Live inference, GPU abort, real streaming, service restart, second-device access and physical actions are not accepted.",
-          "evidence": "Explicit NOT TESTED list in PR #51."
-        }
       ],
-      "evidence": [
-        {
-          "label": "Gateway branch tests",
-          "value": "22 passed in PR #51 record",
-          "state": "source-reported"
-        },
-        {
-          "label": "Review state",
-          "value": "PR #51 closed · not merged",
-          "state": "blocked"
-        },
-        {
-          "label": "Production rollout",
-          "value": "Not authorised / not verified",
-          "state": "not-deployed"
-        }
-      ],
-      "boundaries": [
-        "Voice-session lifetime must not own or expire durable background jobs.",
-        "One authoritative orchestrator; specialist workers do not acquire extra authority.",
-        "A voice response is not proof that a remote action succeeded; verify the postcondition."
-      ],
-      "nextGate": "Reconcile the closed PR into an approved branch, then test real streaming, GPU cancellation, restart recovery and second-device access under explicit approval.",
-      "source": {
-        "visibility": "private"
-      }
+      "layer": "intelligence"
     },
     {
       "id": "simulation-engine",
@@ -1111,79 +1094,256 @@
       "nextGate": "Build a deterministic single-process vertical slice with explicit assumptions, seeded replay and preserved raw event evidence.",
       "source": {
         "visibility": "private"
-      }
+      },
+      "layer": "intelligence"
     },
     {
-      "id": "evidence-lens",
-      "route": "evidence-lens",
-      "name": "EVIDENCE LENS",
-      "category": "Fact-checking · source verification · browser signals",
-      "accent": "#53e8df",
-      "headline": "Verify the claim before amplifying the conclusion.",
-      "summary": "An evidence-first fact-checking desk and browser extension, built alongside the Agent Fr3k local desktop agent interface. It separates factual verdicts from rhetoric signals and preserves the source evidence behind each assessment.",
+      "id": "divine",
+      "route": "divine-arsenal",
+      "name": "DIVINE ARSENAL",
+      "category": "Astronomy · Hermetic research · local agent workbench",
+      "accent": "#d4a657",
+      "headline": "A local astronomical workbench with explicit precision boundaries.",
+      "summary": "A local-first astronomical and Hermetic research workbench with private birth profiles, deterministic timing calculations and project-scoped AI-agent configuration. Astronomical calculation and traditional interpretation are kept distinct.",
       "readiness": {
-        "state": "implemented-not-tested",
-        "label": "Source implementation present · tests not run",
-        "detail": "The local source tree includes a React/TypeScript/Bun desktop agent interface, Claude Agent SDK integration, persistent sessions, multi-provider configuration, a structured fact-check API and a browser extension. Bun was unavailable in the Omarchy shell during this audit, so tests and typecheck were not run."
+        "state": "experimental-validation",
+        "label": "Experimental X1 validation build",
+        "detail": "The source describes a working local dashboard and core calculations. The Omarchy audit ran 131 tests successfully. This is not production software or hosted SaaS; advanced charting, legal/security review and prediction claims remain out of scope."
       },
       "capabilities": [
         {
-          "name": "Atomic claim extraction",
-          "state": "implemented",
-          "description": "The fact-check API decomposes supplied text into atomic claims and returns bounded verdict categories.",
-          "evidence": "Local README documents POST /api/fact-check and verdict schema."
+          "name": "Astronomical positions and lunar cycles",
+          "state": "verified",
+          "description": "Geocentric planetary longitudes, Moon phases and inferred retrograde motion using Astronomy Engine.",
+          "evidence": "131 local pytest tests passed; source identifies the astronomical engine and precision boundaries."
         },
         {
-          "name": "Source-backed evidence checks",
-          "state": "implemented",
-          "description": "Evidence records require URL, exact quote, title, claim and retrieval timestamp before they can support a verdict.",
-          "evidence": "Fact-checker source documentation."
+          "name": "Planetary hours and lunar mansions",
+          "state": "verified",
+          "description": "Unequal planetary hours from sunrise to next sunrise with IANA timezone handling, plus a 28-interval lunar-mansion index.",
+          "evidence": "Local test suite passed; timezone and interval rules are documented."
         },
         {
-          "name": "Bullshit Signals extension",
+          "name": "Private profiles and uncertainty",
           "state": "implemented",
-          "description": "Browser extension surfaces explainable rhetorical signals separately from factual verdicts.",
-          "evidence": "Local README and extension test entrypoint."
+          "description": "Multiple local profiles, birthplace/current-location separation, private JSON export and explicit uncertainty for date-only births.",
+          "evidence": "Source README; personal data remain on the user's machine."
         },
         {
-          "name": "Agent Fr3k desktop workspace",
+          "name": "Agent configuration and read-only MCP",
           "state": "implemented",
-          "description": "React chat UI, Claude Agent SDK, specialized sub-agents, MCP integration, WebSocket streaming and SQLite session persistence.",
-          "evidence": "Source README and package scripts."
+          "description": "Goal-selected roles and project-scoped Hermes/Codex/OpenCode files, with read-only MCP tools and a generated preview.",
+          "evidence": "Source README and local test suite."
         },
         {
-          "name": "Build and test acceptance",
-          "state": "not-tested",
-          "description": "Bun test, typecheck, build and browser-extension acceptance were not run in this audit because Bun was not available in PATH.",
-          "evidence": "Audit environment observation."
+          "name": "Planetary magic squares",
+          "state": "verified",
+          "description": "Math-verified 3×3 through 9×9 squares for traditional planetary associations.",
+          "evidence": "Source README and 131 passing tests."
+        },
+        {
+          "name": "Ascendant, houses and prediction",
+          "state": "not-implemented",
+          "description": "Exact houses, rectification and professional predictive/electional claims are not implemented or validated.",
+          "evidence": "Explicit project limitations."
         }
       ],
       "evidence": [
         {
-          "label": "Source tree",
-          "value": "140 tracked files · fact-check and extension code present",
+          "label": "Local test suite",
+          "value": "131 passed",
+          "state": "verified"
+        },
+        {
+          "label": "Runtime target",
+          "value": "Experimental X1 validation build",
           "state": "source-reported"
         },
         {
-          "label": "Automated tests",
-          "value": "Not run · Bun unavailable in audit shell",
-          "state": "not-tested"
-        },
-        {
-          "label": "Production deployment",
-          "value": "Not verified",
+          "label": "Hosted SaaS",
+          "value": "Not production or hosted",
           "state": "not-deployed"
         }
       ],
       "boundaries": [
-        "A verdict is limited by the supplied evidence; insufficient evidence is a valid outcome.",
-        "Rhetoric analysis is not a factual verdict.",
-        "Local storage and provider API calls have distinct privacy boundaries."
+        "Astronomy is calculation; Hermetic meaning is traditional interpretation, not a scientific prediction.",
+        "Date-only birth data carry explicit uncertainty; exact houses/Ascendant are not implemented.",
+        "Local API is not internet-authenticated and must remain bound to loopback."
       ],
-      "nextGate": "Install or activate the pinned Bun toolchain, run tests/typecheck/build, then verify fact-check API and extension behaviour against synthetic fixtures.",
+      "nextGate": "Complete source-atlas and research-edition review, verify precision/edge cases independently, and keep the local API loopback-only until an authentication design is accepted.",
+      "source": {
+        "visibility": "public",
+        "repoUrl": "https://github.com/fr3k-d3v/divine-arsenal"
+      },
+      "links": [
+        {
+          "label": "Source repository",
+          "url": "https://github.com/fr3k-d3v/divine-arsenal"
+        }
+      ],
+      "layer": "intelligence"
+    },
+    {
+      "id": "forge",
+      "route": "forge",
+      "name": "FR3K AI FORGE",
+      "category": "On-device AI · image generation",
+      "accent": "#ff8b70",
+      "headline": "Image generation on a handheld device.",
+      "summary": "AI Forge explores local image generation on Android. A RedMagic handset completed a measured render through Nightmare. The Forge interface still awaits its own end-to-end run.",
+      "readiness": {
+        "state": "experimental-validation",
+        "label": "Renderer measured · UI acceptance pending",
+        "detail": "The operator supplied a PNG and timing receipt for one external Nightmare API run."
+      },
+      "capabilities": [
+        {
+          "name": "External renderer evidence",
+          "state": "source-reported",
+          "description": "One on-device text-to-image run returned a PNG through Nightmare.",
+          "evidence": "Public run receipt and matching SHA-256 image digest."
+        },
+        {
+          "name": "End-to-end Forge interface",
+          "state": "not-tested",
+          "description": "Submit a prompt in Forge and retrieve the resulting image in the interface.",
+          "evidence": "A separate UI acceptance run is pending."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Public renderer artifact",
+          "value": "The original PNG and public run receipt are available above.",
+          "state": "source-reported"
+        },
+        {
+          "label": "UI acceptance",
+          "value": "An observed prompt-to-image return through Forge is still required.",
+          "state": "not-tested"
+        }
+      ],
+      "boundaries": [
+        "Timing covers a single render with the recorded model, seed and step count.",
+        "The installed Nightmare renderer handled this run independently of the Forge UI."
+      ],
+      "nextGate": "Record an end-to-end prompt submission through Forge and match the displayed image to the returned artifact.",
+      "layer": "creative"
+    },
+    {
+      "id": "character-studio",
+      "route": "character-studio",
+      "name": "FR3K CHARACTER STUDIO",
+      "category": "3D · motion · voice · assets",
+      "accent": "#ffaf68",
+      "headline": "Build expressive characters, not just renders.",
+      "summary": "Local-first WebGL character editing and reusable asset pipeline: original procedural humanoids, materials, wardrobe, hair, facial expressions, gestures, keyframes, voice and portable exports.",
+      "readiness": {
+        "state": "prototype",
+        "label": "Source-reported studio implementation",
+        "detail": "Source README inspected 1 December documents editor, animation, export and local bridge. New browser and Android interoperability tests were not run in this website audit."
+      },
+      "capabilities": [
+        {
+          "name": "Character editor",
+          "state": "source-reported",
+          "description": "Edit original character proportions, clothing, hair, expressions and material colors; preview GLB and VRM.",
+          "evidence": "Documented editor features."
+        },
+        {
+          "name": "Motion and expression",
+          "state": "source-reported",
+          "description": "Procedural animation, gesture poses, two-bone reaching IK and keyframe timeline.",
+          "evidence": "Source feature list."
+        },
+        {
+          "name": "Portable asset packs",
+          "state": "source-reported",
+          "description": "PNG, GLB, JSON and ZIP export with explicit license provenance and hash validation.",
+          "evidence": "Source packaging workflow."
+        },
+        {
+          "name": "Voice and bridge",
+          "state": "source-reported",
+          "description": "Browser voice where available, optional compatible model endpoint, authenticated local bridge.",
+          "evidence": "Source distinguishes bridge from Android receiver."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Studio source record",
+          "value": "Editor, motion timeline and export features documented",
+          "state": "source-reported"
+        }
+      ],
+      "boundaries": [
+        "Only authorized and appropriately licensed assets may be reused.",
+        "An editor preview does not establish a working Android renderer."
+      ],
+      "nextGate": "Validate exported packs in the target Android runtime and record visual, motion and voice acceptance.",
       "source": {
         "visibility": "private"
-      }
+      },
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "creative"
+    },
+    {
+      "id": "overlay",
+      "route": "overlay",
+      "name": "FR3K OVERLAY",
+      "category": "Transparent media · Android · desktop",
+      "accent": "#ffaf68",
+      "headline": "Bring characters out of the app window.",
+      "summary": "Portable transparent video overlay pipeline for authorized media. GPU matting, color-and-mask packing, audio preservation, decode checks and verified transfer support local character and motion experiences.",
+      "readiness": {
+        "state": "local-release-acceptance",
+        "label": "Recorded conversion run",
+        "detail": "Source documents an eight-video conversion run on 30 October; playback quality, rights and live Android interoperability are separate gates."
+      },
+      "capabilities": [
+        {
+          "name": "Background matting",
+          "state": "source-reported",
+          "description": "Robust Video Matting produces color and transparency for supported videos.",
+          "evidence": "Pipeline source and historical GPU run."
+        },
+        {
+          "name": "Portable media format",
+          "state": "source-reported",
+          "description": "Color and grayscale mask packed side by side in H.264, with AAC audio.",
+          "evidence": "Documented application-specific format; not native MP4 alpha."
+        },
+        {
+          "name": "Verification and transfer",
+          "state": "source-reported",
+          "description": "Decode and checksum checks prior to transfer.",
+          "evidence": "Source pipeline and historical completed run."
+        },
+        {
+          "name": "Runtime compositing",
+          "state": "in-development",
+          "description": "Reconstruct transparency in a compatible overlay renderer.",
+          "evidence": "Renderer contract; current device acceptance outstanding."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Historical conversion",
+          "value": "Eight videos processed in documented October run; not repeated for this site audit",
+          "state": "source-reported"
+        }
+      ],
+      "boundaries": [
+        "Successful decoding does not prove matte quality, playback or content reuse rights.",
+        "No source media or model weights are published here."
+      ],
+      "nextGate": "Record authorized sample playback, alpha quality, audio sync and sustained mobile performance.",
+      "source": {
+        "visibility": "private"
+      },
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "creative"
     },
     {
       "id": "content-foundry",
@@ -1255,52 +1415,252 @@
       "nextGate": "Validate on an authorised representative corpus, complete human rights/editorial review and add provider integrations only behind explicit acceptance gates.",
       "source": {
         "visibility": "private"
-      }
+      },
+      "layer": "creative"
     },
     {
-      "id": "forge",
-      "route": "forge",
-      "name": "FR3K AI FORGE",
-      "category": "On-device AI · image generation",
-      "accent": "#ff8b70",
-      "headline": "Image generation on a handheld device.",
-      "summary": "AI Forge explores local image generation on Android. A RedMagic handset completed a measured render through Nightmare. The Forge interface still awaits its own end-to-end run.",
+      "id": "games",
+      "route": "games",
+      "name": "FR3K GAMES",
+      "category": "Interactive worlds · static game launcher",
+      "accent": "#ff6c9d",
+      "headline": "Small playable worlds, built as independent experiences.",
+      "summary": "A static game launcher that brings independently developed browser games together without modifying their original projects or sharing their local save state.",
       "readiness": {
-        "state": "experimental-validation",
-        "label": "Renderer measured · UI acceptance pending",
-        "detail": "The operator supplied a PNG and timing receipt for one external Nightmare API run."
+        "state": "prototype",
+        "label": "Prototype launcher",
+        "detail": "The private source README identifies Cats and Guinea Pigs as current launcher entries. Desiree is a disabled coming-soon card. Production deployment and live verification are explicitly pending authorization."
       },
       "capabilities": [
         {
-          "name": "External renderer evidence",
-          "state": "source-reported",
-          "description": "One on-device text-to-image run returned a PNG through Nightmare.",
-          "evidence": "Public run receipt and matching SHA-256 image digest."
+          "name": "Static game launcher",
+          "state": "implemented",
+          "description": "A lightweight launcher serves independent game builds from static public paths.",
+          "evidence": "Source README and repository layout."
         },
         {
-          "name": "End-to-end Forge interface",
-          "state": "not-tested",
-          "description": "Submit a prompt in Forge and retrieve the resulting image in the interface.",
-          "evidence": "A separate UI acceptance run is pending."
+          "name": "Cats game",
+          "state": "source-reported",
+          "description": "A current launcher entry with its own direct-launch screen parameter and save namespace.",
+          "evidence": "Source README; runtime playthrough not tested in this audit."
+        },
+        {
+          "name": "Guinea Pigs game",
+          "state": "source-reported",
+          "description": "A second independent launcher entry with a separate localStorage namespace.",
+          "evidence": "Source README; runtime playthrough not tested in this audit."
+        },
+        {
+          "name": "Desiree",
+          "state": "planned",
+          "description": "Disabled coming-soon card; not represented as a playable release.",
+          "evidence": "Source README."
+        },
+        {
+          "name": "Production hosting",
+          "state": "blocked",
+          "description": "The target Vercel production deployment and live verification are pending authorization.",
+          "evidence": "Explicit source README gate."
         }
       ],
       "evidence": [
         {
-          "label": "Public renderer artifact",
-          "value": "The original PNG and public run receipt are available above.",
+          "label": "Current catalogue",
+          "value": "Cats + Guinea Pigs; Desiree disabled",
           "state": "source-reported"
         },
         {
-          "label": "UI acceptance",
-          "value": "An observed prompt-to-image return through Forge is still required.",
+          "label": "Build verification",
+          "value": "Not run in this audit",
           "state": "not-tested"
+        },
+        {
+          "label": "Production deployment",
+          "value": "Pending authorization",
+          "state": "blocked"
         }
       ],
       "boundaries": [
-        "Timing covers a single render with the recorded model, seed and step count.",
-        "The installed Nightmare renderer handled this run independently of the Forge UI."
+        "Game source snapshots do not replace or rewrite original development projects.",
+        "Each title retains its own save key and launch contract.",
+        "No production deployment is claimed."
       ],
-      "nextGate": "Record an end-to-end prompt submission through Forge and match the displayed image to the returned artifact."
+      "nextGate": "Run each game's documented npm verification, inspect the launcher in-browser and obtain production deployment authorization.",
+      "source": {
+        "visibility": "private"
+      },
+      "layer": "creative"
+    },
+    {
+      "id": "craft",
+      "route": "craft",
+      "name": "FR3KCRAFT",
+      "category": "Interactive worlds · multiplayer · in-game AI",
+      "accent": "#ffaf68",
+      "headline": "An AI interface inside a shared world.",
+      "summary": "Free Luanti and VoxeLibre multiplayer research with a local model-backed in-game assistant. This track is distinct from the proprietary Minecraft integration plan.",
+      "readiness": {
+        "state": "local-release-acceptance",
+        "label": "Historical multiplayer acceptance",
+        "detail": "Public source reports that two clients joined one copied world on 21 November, with a real in-game model response and observed cross-machine chat. This audit did not repeat that run."
+      },
+      "capabilities": [
+        {
+          "name": "Free multiplayer",
+          "state": "source-reported",
+          "description": "Shared Luanti/VoxeLibre world without Microsoft sign-in.",
+          "evidence": "Public 21 November evidence record."
+        },
+        {
+          "name": "In-game model interaction",
+          "state": "source-reported",
+          "description": "Local GPU model provides responses to in-game questions.",
+          "evidence": "Public record of a real in-game response."
+        },
+        {
+          "name": "World recovery",
+          "state": "source-reported",
+          "description": "Backup and restore integrity checks protect the original world.",
+          "evidence": "Public source describes file and database integrity checks."
+        },
+        {
+          "name": "Managed service",
+          "state": "in-development",
+          "description": "Managed cutover, world-edit acceptance and broader clients.",
+          "evidence": "Explicit outstanding gates."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Historical acceptance",
+          "value": "21 November: two clients joined; local model response recorded",
+          "state": "source-reported"
+        }
+      ],
+      "boundaries": [
+        "No public server address or invitation is offered.",
+        "The proprietary Minecraft server plan is not the verified free multiplayer track."
+      ],
+      "nextGate": "Repeat cross-client tests, then verify managed service cutover and world-edit interaction.",
+      "source": {
+        "visibility": "public",
+        "repoUrl": "https://github.com/fr3k-d3v/fr3kcraft"
+      },
+      "links": [],
+      "runtimeChecks": [],
+      "layer": "creative"
+    },
+    {
+      "id": "operations",
+      "route": "operations",
+      "name": "FR3K OPERATIONS",
+      "category": "Workforce · projects · finance · compliance",
+      "accent": "#63e6a8",
+      "headline": "One operational system. Every decision traceable.",
+      "summary": "An industry-agnostic, self-hostable operations platform for people, workforce, projects and financial preparation. Built to reduce fragmented administration without automating away human authority over payroll, payments or compliance decisions.",
+      "readiness": {
+        "state": "development-pilot",
+        "label": "Development pilot · acceptance incomplete",
+        "detail": "The connected CREW CENTRAL workspace, role-scoped modules, versioned records, review queues and company actions are implemented. The source evidence records a 118-test PostgreSQL suite and a browser acceptance journey. It is not production payroll software and is not certified compliant."
+      },
+      "capabilities": [
+        {
+          "name": "People and workforce",
+          "state": "implemented",
+          "description": "Employee and applicant records, effective-dated classification history, availability, rostering, attendance, leave and timesheets.",
+          "evidence": "Versioned records, role-scoped views, leave workflows and immutable timesheet manifests are documented in the current capability matrix."
+        },
+        {
+          "name": "Projects and delivery",
+          "state": "implemented",
+          "description": "Projects, tasks, dependencies, assignments, budgets and agent-job links in the same operational workspace.",
+          "evidence": "Connected dashboard and project/workspace module."
+        },
+        {
+          "name": "Payroll preparation and modelling",
+          "state": "implemented",
+          "description": "Wage estimates, PAYG and super projections, payroll-tax scenarios, labour-cost forecasts and reproducible calculation traces.",
+          "evidence": "Synthetic fixtures and mocked calculations; actual legal applicability and company rates still require independent review."
+        },
+        {
+          "name": "Xero handoff",
+          "state": "implemented",
+          "description": "Versioned OAuth vault, GET-only Accounting transport and opt-in draft-timesheet staging behind tenant allowlists and explicit mappings.",
+          "evidence": "Mocked OAuth and Payroll AU staging tests pass; no live tenant, credential or payroll eligibility has been verified."
+        },
+        {
+          "name": "Audit, data integrity and recovery",
+          "state": "verified",
+          "description": "Append-only audit events, encrypted import staging, versioned records, export outbox leases/fencing, backup and restore procedures.",
+          "evidence": "Source records 118 PostgreSQL tests and a guarded synthetic PostgreSQL restore rehearsal."
+        },
+        {
+          "name": "Production compliance and payroll finalisation",
+          "state": "blocked",
+          "description": "Award/PAYG/super/leave rule signoff, live vendor reconciliation, independent security/privacy review and production payroll acceptance remain open.",
+          "evidence": "No live Deputy/Xero interactions, ATO/STP capability or independent compliance certification is claimed."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Automated suite",
+          "value": "118 PostgreSQL tests passed in the 11 Nov source evidence",
+          "state": "verified"
+        },
+        {
+          "label": "Browser acceptance",
+          "value": "Authenticated desktop/mobile workflow passed in source evidence",
+          "state": "verified"
+        },
+        {
+          "label": "Production state",
+          "value": "Development pilot only · no production payroll",
+          "state": "blocked"
+        }
+      ],
+      "boundaries": [
+        "Core is industry-agnostic; award and sector rules must be versioned, sourced and independently reviewed.",
+        "No payroll finalisation, payment or lodgement without human approval.",
+        "A modelled payslip or synthetic golden total is not a legally verified payroll result."
+      ],
+      "nextGate": "Complete source-data completeness, legal rule and Xero tenant evidence, independent security/privacy review, production database controls and parallel payroll signoff.",
+      "source": {
+        "visibility": "private"
+      },
+      "links": [
+        {
+          "label": "Public architecture and progress brief",
+          "url": "https://github.com/fr3k-d3v/fr3k-operations"
+        }
+      ],
+      "layer": "industry"
+    }
+  ],
+  "layers": [
+    {
+      "id": "control",
+      "name": "01 / Control & evidence",
+      "description": "The authoritative job plane, specialist review, research and evidence capture."
+    },
+    {
+      "id": "edge",
+      "name": "02 / Edge & hardware",
+      "description": "Phones, embedded systems, voice devices, field instrumentation and connectivity."
+    },
+    {
+      "id": "intelligence",
+      "name": "03 / Intelligence & runtime",
+      "description": "Local inference, persistent companions, speech and bounded simulation."
+    },
+    {
+      "id": "creative",
+      "name": "04 / Creation & worlds",
+      "description": "Visual generation, motion, characters, media production and interactive environments."
+    },
+    {
+      "id": "industry",
+      "name": "05 / Applied operations",
+      "description": "Human-governed workflows and practical business deployment."
     }
   ]
 }

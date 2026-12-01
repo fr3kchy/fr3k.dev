@@ -37,14 +37,15 @@ function projectPage(p) {
 ${metadata("/" + p.route + "/", p.name + " | FR3K Field Lab", p.summary)}
 <link rel="stylesheet" href="/assets/css/flagships.css">
 <link rel="stylesheet" href="/assets/css/lab.css">
+<link rel="stylesheet" href="/assets/css/platform.css">
 <style>:root{--accent:${esc(p.accent || "#54f3c6")}}</style>
 <script defer src="/assets/js/flagship-status.js"></script>
 </head>
-<body data-flagship-id="${esc(p.id)}">
+<body class="platform-page" data-flagship-id="${esc(p.id)}">
 ${navigation("/" + p.route + "/")}
 <main id="main-content">
 <header class="hero shell"><div>
-<a class="eyebrow" href="/projects/">Flagship register</a>
+<a class="eyebrow" href="/projects/">Platform / Systems</a>
 <h1>${esc(p.name)}</h1>
 <p class="product-subtitle">${esc(p.headline)}</p>
 <p class="lead">${esc(p.summary)}</p>
@@ -52,12 +53,12 @@ ${navigation("/" + p.route + "/")}
 </div></header>
 ${fieldExample(p)}
 <section id="status" class="section status-section"><div class="shell">
-<div class="eyebrow">Evidence feed // auto-reconciled</div><h2>System status</h2>
+<div class="eyebrow">Evidence feed / dated observations</div><h2>System status</h2>
 <div class="status-dashboard" data-flagship-status>
   <div class="status-summary"><span class="state-chip">${esc(p.readiness.label)}</span><p>${esc(p.readiness.detail)}</p></div>
   <p class="status-loading">Source and runtime observations appear here when available.</p>
 </div>
-<p class="status-footnote">Repository, CI, review and runtime signals are checked every 15 minutes. This feed does not promote a commit into a verified capability or a running process into a successful outcome.</p>
+<p class="status-footnote">Automated snapshots are supplemental to the dated evidence on this page. A stale or missing snapshot is not a current verification. A commit is not deployment; a running process is not a successful outcome.</p>
 </div></section>
 <section id="capabilities" class="section"><div class="shell">
 <div class="eyebrow">Capability register</div><h2>Capabilities</h2>
@@ -71,7 +72,7 @@ ${fieldExample(p)}
 <div class="eyebrow">Boundaries and open gates</div><h2>Open questions</h2>
 <ul class="boundary-list">${(p.boundaries || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 <div class="next-gate"><span class="eyebrow">NEXT ACCEPTANCE GATE</span><p>${esc(p.nextGate || "No next gate recorded.")}</p></div>
-<div class="actions"><a class="btn primary" href="mailto:fr3k@fr3k.dev?subject=${encodeURIComponent(p.name + " technical discussion")}">Discuss this system</a><a class="btn" href="/projects/">Back to all flagships</a></div>
+<div class="actions"><a class="btn primary" href="mailto:fr3k@fr3k.dev?subject=${encodeURIComponent(p.name + " technical discussion")}">Discuss this system</a><a class="btn" href="/projects/">All systems</a></div>
 </div></section>
 </main>
 <footer class="foot"><div class="shell">© fR3k · Evidence before claims · <a href="mailto:fr3k@fr3k.dev">fr3k@fr3k.dev</a></div></footer>
@@ -79,23 +80,28 @@ ${fieldExample(p)}
 `;
 }
 function projectsIndex() {
-  const cards = catalog.projects.map(p => `<a class="tile product-card" href="/${esc(p.route)}/" data-flagship-card="${esc(p.id)}">
-    <small>${esc(p.category)}</small><h2>${esc(p.name)}</h2><p>${esc(p.summary)}</p>
+  const card = p => `<a class="tile product-card" style="--accent:${esc(p.accent)}" href="/${esc(p.route)}/" data-flagship-card="${esc(p.id)}">
+    <small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
     <span class="state-chip" data-flagship-card-state>${esc(p.readiness.label)}</span>
-    <strong>Inspect product ↗</strong></a>`).join("");
-  const description = "Browse workforce software, device operations, local AI and field hardware, with evidence and acceptance criteria for each project.";
+    <strong>Inspect evidence ↗</strong></a>`;
+  const groups = catalog.layers.map(layer => `<section class="register-layer" id="${esc(layer.id)}" data-register-layer>
+    <h2>${esc(layer.name)}</h2><p>${esc(layer.description)}</p><div class="cards">${catalog.projects.filter(p=>p.layer===layer.id).map(card).join("")}</div></section>`).join("");
+  const description = "One platform, five layers. Explore FR3K systems, technical capabilities, evidence and acceptance gates.";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project register | FR3K Field Lab</title><meta name="description" content="${description}">
-${metadata("/projects/", "Project register | FR3K Field Lab", description)}
-<link rel="stylesheet" href="/assets/css/flagships.css"><link rel="stylesheet" href="/assets/css/lab.css">
-<script defer src="/assets/js/flagship-status.js"></script></head><body>
+<meta name="theme-color" content="#07110d"><title>Systems / FR3K</title><meta name="description" content="${description}">
+${metadata("/projects/", "Systems / FR3K", description)}
+<link rel="stylesheet" href="/assets/css/flagships.css"><link rel="stylesheet" href="/assets/css/lab.css"><link rel="stylesheet" href="/assets/css/platform.css">
+<script defer src="/assets/js/flagship-status.js"></script><script defer src="/assets/js/platform-register.js"></script></head><body class="platform-page">
 ${navigation("/projects/")}
-<main id="main-content" class="shell"><header class="indexhero"><div class="eyebrow">Engineering portfolio</div>
-<h1>Project register</h1><p class="lead">${catalog.projects.length} systems. Explore the implementation, inspect the evidence and see what each project needs to demonstrate next.</p>
+<main id="main-content" class="shell"><header class="indexhero"><div class="eyebrow">FR3K / Capability register</div>
+<h1>Systems, not silos.</h1><p class="lead">${catalog.projects.length} systems across five connected platform layers. Each has a defined boundary, an evidence record and its next acceptance gate.</p>
+<p class="field-note">Source-reported features, historical observations and fresh runtime tests are not interchangeable. The weighted engineering estimate is not a release-readiness score.</p>
+<nav class="platform-nav-tabs" aria-label="Platform layers">${catalog.layers.map(l=>`<a href="#${esc(l.id)}">${esc(l.name)}</a>`).join("")}</nav>
+<div class="register-search"><label for="register-search">Find a system</label><input id="register-search" type="search" placeholder="Fleet, local AI, firmware, characters…"><output id="register-count" aria-live="polite">${catalog.projects.length} systems</output></div>
 <p class="index-status-note" data-portfolio-status>Curated capability register</p></header>
-<section class="section" aria-label="Flagship projects"><div class="cards">${cards}</div></section></main>
-<footer class="foot"><div class="shell">Percentages count independently verified capability gates. <a href="/#contact">Contact the lab</a></div></footer></body></html>
+${groups}<p id="register-empty" hidden>No matching systems. Try another keyword.</p></main>
+<footer class="foot"><div class="shell">Evidence before claims. <a href="/#contact">Contact FR3K</a> · <a href="/#evidence">Engineering evidence</a></div></footer></body></html>
 `;
 }
 

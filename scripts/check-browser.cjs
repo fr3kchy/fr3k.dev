@@ -67,7 +67,10 @@ const base = "http://127.0.0.1:8765";
         }
         if (path === "/projects/") {
           await page.waitForSelector(".flagship-progress");
-          assert.equal(await page.locator("[data-flagship-card]").count(),17);
+          assert.equal(await page.locator("[data-flagship-card]").count(), JSON.parse(readFileSync(resolve(__dirname, "../data/flagships/catalog.json"), "utf8")).projects.length);
+          await page.locator("#register-search").fill("pantheon");
+          assert.equal(await page.locator("[data-flagship-card]:visible").count(),1);
+          await page.locator("#register-search").fill("");
         }
         if (process.env.SCREENSHOT_DIR && ["/","/forge/","/invest/","/operations/"].includes(path)) {
           if (path === "/forge/") await page.locator("#field-example").scrollIntoViewIfNeeded();

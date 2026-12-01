@@ -19,16 +19,17 @@
 <meta name="twitter:image" content="https://fr3k.dev/assets/brand/field-lab-share.jpg">
 <link rel="stylesheet" href="/assets/css/flagships.css">
 <link rel="stylesheet" href="/assets/css/lab.css">
+<link rel="stylesheet" href="/assets/css/platform.css">
 <style>:root{--accent:#53e8df}</style>
 <script defer src="/assets/js/flagship-status.js"></script>
 </head>
-<body data-flagship-id="evidence-lens">
+<body class="platform-page" data-flagship-id="evidence-lens">
 <a class="lab-skip" href="#main-content">Skip to content</a>
 <nav class="lab-nav" aria-label="Primary"><div class="lab-bar"><a class="lab-brand" aria-label="FR3K Field Lab home" href="/">FR3K<span>/</span><b>FIELD LAB</b></a>
-<div class="lab-links"><a href="/projects/">Projects</a><a href="/media">Media</a><a href="/invest/">Invest</a><a href="/#contact">Contact</a></div></div></nav>
+<div class="lab-links"><a href="/">Platform</a><a href="/projects/">Systems</a><a href="/#evidence">Evidence</a><a href="/films/">Films</a><a href="/media">Media</a><a href="/invest/">Partner</a><a href="/#contact">Contact</a></div></div></nav>
 <main id="main-content">
 <header class="hero shell"><div>
-<a class="eyebrow" href="/projects/">Flagship register</a>
+<a class="eyebrow" href="/projects/">Platform / Systems</a>
 <h1>EVIDENCE LENS</h1>
 <p class="product-subtitle">Verify the claim before amplifying the conclusion.</p>
 <p class="lead">An evidence-first fact-checking desk and browser extension, built alongside the Agent Fr3k local desktop agent interface. It separates factual verdicts from rhetoric signals and preserves the source evidence behind each assessment.</p>
@@ -36,12 +37,12 @@
 </div></header>
 
 <section id="status" class="section status-section"><div class="shell">
-<div class="eyebrow">Evidence feed // auto-reconciled</div><h2>System status</h2>
+<div class="eyebrow">Evidence feed / dated observations</div><h2>System status</h2>
 <div class="status-dashboard" data-flagship-status>
   <div class="status-summary"><span class="state-chip">Source implementation present · tests not run</span><p>The local source tree includes a React/TypeScript/Bun desktop agent interface, Claude Agent SDK integration, persistent sessions, multi-provider configuration, a structured fact-check API and a browser extension. Bun was unavailable in the Omarchy shell during this audit, so tests and typecheck were not run.</p></div>
   <p class="status-loading">Source and runtime observations appear here when available.</p>
 </div>
-<p class="status-footnote">Repository, CI, review and runtime signals are checked every 15 minutes. This feed does not promote a commit into a verified capability or a running process into a successful outcome.</p>
+<p class="status-footnote">Automated snapshots are supplemental to the dated evidence on this page. A stale or missing snapshot is not a current verification. A commit is not deployment; a running process is not a successful outcome.</p>
 </div></section>
 <section id="capabilities" class="section"><div class="shell">
 <div class="eyebrow">Capability register</div><h2>Capabilities</h2>
@@ -75,7 +76,7 @@
 <div class="eyebrow">Boundaries and open gates</div><h2>Open questions</h2>
 <ul class="boundary-list"><li>A verdict is limited by the supplied evidence; insufficient evidence is a valid outcome.</li><li>Rhetoric analysis is not a factual verdict.</li><li>Local storage and provider API calls have distinct privacy boundaries.</li></ul>
 <div class="next-gate"><span class="eyebrow">NEXT ACCEPTANCE GATE</span><p>Install or activate the pinned Bun toolchain, run tests/typecheck/build, then verify fact-check API and extension behaviour against synthetic fixtures.</p></div>
-<div class="actions"><a class="btn primary" href="mailto:fr3k@fr3k.dev?subject=EVIDENCE%20LENS%20technical%20discussion">Discuss this system</a><a class="btn" href="/projects/">Back to all flagships</a></div>
+<div class="actions"><a class="btn primary" href="mailto:fr3k@fr3k.dev?subject=EVIDENCE%20LENS%20technical%20discussion">Discuss this system</a><a class="btn" href="/projects/">All systems</a></div>
 </div></section>
 </main>
 <footer class="foot"><div class="shell">© fR3k · Evidence before claims · <a href="mailto:fr3k@fr3k.dev">fr3k@fr3k.dev</a></div></footer>

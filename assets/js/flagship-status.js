@@ -210,20 +210,20 @@
         const chip = card.querySelector("[data-flagship-card-state]");
         if (!chip) return;
         let text = project.readiness?.label || label(project.readiness?.state);
-        if (snapshot?.runtime?.state === "healthy") text = "Runtime healthy";
+        if (snapshot?.runtime?.state === "healthy") text = "Last snapshot: runtime healthy";
         else if (snapshot?.ciState === "failure") text = "CI failing";
         else if (snapshot?.ciState === "blocked") text = "CI blocked";
         else if (snapshot?.ciState === "stale") text = "CI stale";
         card.querySelector(".flagship-progress")?.remove();
         card.insertBefore(progressElement(project), card.querySelector("strong:last-child"));
         chip.textContent = text;
-        chip.dataset.state = snapshot?.runtime?.state === "healthy" ? "verified" :
+        chip.dataset.state = snapshot?.runtime?.state === "healthy" ? "source-reported" :
           (snapshot?.ciState === "failure" || snapshot?.ciState === "blocked") ? "blocked" : project.readiness?.state || "unknown";
       });
     }
     const note = document.querySelector("[data-portfolio-status]");
     if (note) note.textContent = status?.snapshotUpdatedAt
-      ? `Latest evidence snapshot: ${date(status.snapshotUpdatedAt)} · checks every ${status.refreshIntervalMinutes || 15} minutes`
+      ? `Latest evidence snapshot: ${date(status.snapshotUpdatedAt)} · scheduled checks every ${status.refreshIntervalMinutes || 15} minutes`
       : "Automated source snapshot is awaiting its first successful sync.";
   }
 

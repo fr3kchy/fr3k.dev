@@ -94,52 +94,6 @@
         }
       }
     },
-    "crewworks": {
-      "sourceVisibility": "private",
-      "sourceAccessible": true,
-      "lastPushAt": "2026-11-12T13:02:37Z",
-      "ciState": "success",
-      "ciConclusion": "success",
-      "ciUpdatedAt": "2026-11-12T13:02:59Z",
-      "openPullRequests": 0,
-      "local": {
-        "checkoutPresent": true,
-        "changesPending": false,
-        "headAt": "2026-11-11T22:03:13+10:00"
-      },
-      "runtime": {
-        "state": "healthy",
-        "statusCode": 200
-      },
-      "manifestState": "current",
-      "capabilities": {
-        "independent-astro-website": {
-          "state": "source-reported",
-          "evidenceCount": 2,
-          "updatedAt": "2026-11-12T12:20:06Z"
-        },
-        "client-and-crew-journeys": {
-          "state": "implemented",
-          "evidenceCount": 3,
-          "updatedAt": "2026-11-12T12:20:06Z"
-        },
-        "service-and-project-storytelling": {
-          "state": "implemented",
-          "evidenceCount": 2,
-          "updatedAt": "2026-11-12T12:20:06Z"
-        },
-        "online-intake": {
-          "state": "blocked",
-          "evidenceCount": 3,
-          "updatedAt": "2026-11-12T12:20:06Z"
-        },
-        "deputy-replacement-integration": {
-          "state": "not-in-scope",
-          "evidenceCount": 2,
-          "updatedAt": "2026-11-12T12:20:06Z"
-        }
-      }
-    },
     "operations": {
       "sourceVisibility": "private",
       "sourceAccessible": true,
