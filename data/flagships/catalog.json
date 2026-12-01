@@ -485,74 +485,86 @@
       "name": "FR3K FLEET",
       "category": "Remote device operations · MCP · authenticated control",
       "accent": "#46d7ff",
-      "headline": "One governed control plane for the entire device universe.",
-      "summary": "A self-hosted, authenticated remote device-management gateway exposed through MCP. It coordinates outbound device agents, bounded jobs, leases, audit and operator approval without relying on a third-party relay.",
+      "headline": "Connect machines. Delegate work. Verify results.",
+      "summary": "FR3K Fleet is a self-hosted, authenticated MCP control plane for AI agents and heterogeneous hardware. Discover devices and their capabilities, delegate bounded jobs, inspect real results, and govern access through explicit authority, leases and audit records. Linux and Android agents coexist with an emerging embedded-device backend.",
       "readiness": {
         "state": "live-service-healthy",
-        "label": "Live service · readiness healthy",
-        "detail": "The public Fleet health endpoint returned HTTP 200 and the readiness endpoint reported ready=true during this audit. The Omarchy test run passed 726 tests plus 77 subtests, with one Starlette/httpx deprecation warning."
+        "label": "Live gateway · ChatGPT execution observed",
+        "detail": "December 1, 2026 audit: public health and readiness returned HTTP 200; an authenticated ChatGPT Fleet connection completed remote shell jobs with terminal success and exit code 0. A connected Linux agent reported version 1.1.1 and eight worker slots. Embedded dispatch and fresh-client onboarding remain separate acceptance gates."
       },
       "capabilities": [
         {
           "name": "Authenticated MCP gateway",
           "state": "verified",
-          "description": "FastAPI gateway with OAuth 2.1 PKCE, protected resource metadata, dynamic client registration and MCP Streamable HTTP.",
-          "evidence": "726 passing tests and live public health/readiness checks."
+          "description": "Authenticated FastAPI MCP gateway with OAuth 2.1 PKCE, protected resource metadata and MCP Streamable HTTP. An existing ChatGPT connection is operational.",
+          "evidence": "December 1, 2026: authenticated inventory, capability discovery and remote command execution succeeded; health and readiness HTTP 200."
         },
         {
           "name": "Outbound device agents",
           "state": "implemented",
-          "description": "Outbound-only device agents plus optional local and SSH backends; devices do not need public SSH or ADB ports.",
-          "evidence": "Source architecture and integration tests."
+          "description": "Outbound device agents, local and SSH backends, and an embedded-device registry. Linux and Android agents report available capabilities; embedded commands require fresh device evidence and explicit dispatch authority.",
+          "evidence": "December 1 live registry returned agent, local and embedded backend types; embedded dispatch was disabled and is not claimed as working."
         },
         {
           "name": "Durable jobs and leases",
           "state": "verified",
-          "description": "Incarnation-aware leases and requeue semantics recover work from dying agents rather than leaving jobs stuck in running.",
-          "evidence": "Included in the passing test suite."
+          "description": "Stable job IDs, terminal exit results, incarnation-aware leases and recovery semantics. A current Linux agent reports eight worker slots for parallel execution.",
+          "evidence": "December 1 live agent capability report and successful terminal job receipts. Eight slots are reported capacity, not a measured concurrency benchmark."
         },
         {
           "name": "Approval and filesystem policy",
           "state": "verified",
-          "description": "Critical commands are refused; privileged operations require out-of-band approval; filesystem access is confined by allow-roots and deny-globs.",
-          "evidence": "Policy tests and live service readiness."
+          "description": "Bounded command execution, filesystem policy and operator approval. Session-scope request, status, revoke and operation tools are exposed; persistent one-approval behavior must be verified independently.",
+          "evidence": "Historical policy tests; session-scope tools present in the December 1 connected MCP surface. New-client approval persistence and six-digit pairing are not verified by this audit."
         },
         {
           "name": "Device and Android operations",
           "state": "implemented",
-          "description": "Inventory, health, capabilities, commands, processes, files, system resources, Android shell/install/logcat and job history tools.",
-          "evidence": "29-tool surface documented in source README."
+          "description": "Inventory, health, capability discovery, shell jobs, process control, file operations and transfers, Git, system inspection and Android ADB operations. Watch status and speech interfaces are exposed for embedded integration.",
+          "evidence": "December 1 inventory and shell operations exercised successfully; Android and watch interfaces were present but not physically exercised in this audit."
         },
         {
           "name": "ChatGPT connection and per-device acceptance",
-          "state": "not-tested",
-          "description": "The public service is healthy, but app registration and end-to-end ChatGPT connection still require operator configuration and independent verification.",
-          "evidence": "Explicit connection gate in source README."
+          "state": "implemented",
+          "description": "ChatGPT can invoke the authenticated Fleet connection and receive real device results. New-client registration, session approval persistence and per-device physical acceptance remain separate gates.",
+          "evidence": "December 1 authenticated ChatGPT-to-Fleet inventory and remote shell execution completed with exit code 0; no new-client OAuth, pairing or physical-device test was run."
         }
       ],
       "evidence": [
         {
-          "label": "Automated tests",
-          "value": "726 passed · 77 subtests passed",
+          "label": "ChatGPT → Fleet → Linux execution",
+          "value": "December 1, 2026 · authenticated remote shell job succeeded · exit code 0",
           "state": "verified"
         },
         {
-          "label": "Live health",
-          "value": "https://fleet.fr3k.dev/healthz · HTTP 200",
+          "label": "Gateway health and readiness",
+          "value": "December 1, 2026 · both HTTP 200 · ready=true",
           "state": "verified"
         },
         {
-          "label": "Readiness",
-          "value": "ready=true at audit time",
-          "state": "verified"
+          "label": "Parallel worker capacity",
+          "value": "Agent 1.1.1 reported eight worker slots; concurrency not benchmarked",
+          "state": "source-reported"
+        },
+        {
+          "label": "Embedded backend",
+          "value": "Registry entry observed; dispatch disabled, physical control not verified",
+          "state": "implemented"
+        },
+        {
+          "label": "Historical automated test baseline",
+          "value": "726 tests and 77 subtests passed in a previous audit; not rerun for this update",
+          "state": "source-reported"
         }
       ],
       "boundaries": [
-        "A heartbeat is not proof of useful work; each action needs a postcondition and evidence.",
-        "A healthy gateway does not mean every connected device is online or approved.",
-        "The ChatGPT OAuth registration path remains a separate acceptance gate."
+        "A heartbeat is not proof of useful work; require a terminal result, postcondition and evidence.",
+        "A healthy gateway does not establish that every device is online, authorized or controllable.",
+        "Reported worker capacity is not measured throughput.",
+        "Session-scope tools exist, but persistent one-approval behavior and six-digit pairing require independent acceptance.",
+        "Embedded registry support is not proof of working hardware dispatch, OTA activation or two-way voice."
       ],
-      "nextGate": "Complete operator app registration and a second-device ChatGPT-to-Fleet acceptance flow with independently observed postconditions.",
+      "nextGate": "Verify fresh-client onboarding and session approval persistence, demonstrate concurrent jobs under lease recovery, and complete physical embedded-device acceptance with independently observed postconditions.",
       "source": {
         "visibility": "private"
       },
