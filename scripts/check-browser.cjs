@@ -50,6 +50,21 @@ const base = "http://127.0.0.1:8765";
           assert.equal(await page.locator(".lab-skip").evaluate(el => el.getBoundingClientRect().bottom <= 0), true, "Skip to content should be hidden until focus");
           await page.keyboard.press("Tab");
           assert.equal(await page.locator(":focus").textContent(), "Skip to content");
+          const menu = page.getByText("Menu", {exact:true});
+          const evidence = page.getByRole("link", {name:"Evidence", exact:true});
+          if (width <= 992) {
+            await menu.focus();
+            await page.keyboard.press("Enter");
+            assert.equal(await evidence.isVisible(), true);
+            await page.keyboard.press("Escape");
+            assert.equal(await menu.evaluate(el => document.activeElement === el), true);
+            assert.equal(await evidence.count(), 0);
+            await menu.click();
+          }
+          await evidence.click();
+          assert.equal(new URL(page.url()).hash, "#evidence");
+          assert.ok(Math.abs(await page.locator("#evidence").evaluate(el => el.getBoundingClientRect().top)) < 2);
+
         }
         if (path === "/films/") {
           assert.equal(await page.locator(".film-card").count(), 17, "17 original film players required");

@@ -38,7 +38,7 @@ ${metadata("/" + p.route + "/", p.name + " | FR3K Field Lab", p.summary)}
 <link rel="stylesheet" href="/assets/css/flagships.css">
 <link rel="stylesheet" href="/assets/css/lab.css">
 <link rel="stylesheet" href="/assets/css/platform.css">
-<style>:root{--accent:${esc(p.accent || "#54f3c6")}}</style>
+<style>:root{--accent:${esc(p.accent || "#41ff99")}}</style>
 <script defer src="/assets/js/flagship-status.js"></script>
 </head>
 <body class="platform-page" data-flagship-id="${esc(p.id)}">
@@ -89,13 +89,13 @@ function projectsIndex() {
   const description = "One platform, five layers. Explore FR3K systems, technical capabilities, evidence and acceptance gates.";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07110d"><title>Systems / FR3K</title><meta name="description" content="${description}">
+<meta name="theme-color" content="#080514"><title>Systems / FR3K</title><meta name="description" content="${description}">
 ${metadata("/projects/", "Systems / FR3K", description)}
 <link rel="stylesheet" href="/assets/css/flagships.css"><link rel="stylesheet" href="/assets/css/lab.css"><link rel="stylesheet" href="/assets/css/platform.css">
 <script defer src="/assets/js/flagship-status.js"></script><script defer src="/assets/js/platform-register.js"></script></head><body class="platform-page">
 ${navigation("/projects/")}
 <main id="main-content" class="shell"><header class="indexhero"><div class="eyebrow">FR3K / Capability register</div>
-<h1>Systems, not silos.</h1><p class="lead">${catalog.projects.length} systems across five connected platform layers. Each has a defined boundary, an evidence record and its next acceptance gate.</p>
+<h1>Explore the systems.</h1><p class="lead">${catalog.projects.length} systems across five connected platform layers. Each has a defined boundary, an evidence record and its next acceptance gate.</p>
 <p class="field-note">Source-reported features, historical observations and fresh runtime tests are not interchangeable. The weighted engineering estimate is not a release-readiness score.</p>
 <nav class="platform-nav-tabs" aria-label="Platform layers">${catalog.layers.map(l=>`<a href="#${esc(l.id)}">${esc(l.name)}</a>`).join("")}</nav>
 <div class="register-search"><label for="register-search">Find a system</label><input id="register-search" type="search" placeholder="Fleet, local AI, firmware, characters…"><output id="register-count" aria-live="polite">${catalog.projects.length} systems</output></div>

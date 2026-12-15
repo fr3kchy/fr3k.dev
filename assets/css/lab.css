@@ -1,16 +1,16 @@
 .lab-nav, .lab-nav * { box-sizing: border-box; }
-.lab-nav { position: relative; z-index: 3; background: #141513; color: #f6f2e9; border-bottom: 1px solid #464742; }
+.lab-nav { position: relative; z-index: 3; background: #080514; color: #f2f3ff; border-bottom: 1px solid #645390; }
 .lab-bar { max-width: 1248px; margin: auto; padding: .75rem clamp(1rem,4vw,3rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .lab-brand, .lab-links a { color: inherit; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
 .lab-brand { gap: .52rem; font: 900 1.5rem/1 system-ui,sans-serif; letter-spacing: -.055em; white-space: nowrap; }
-.lab-brand span { color: #ff654e; font-weight: 500; }
+.lab-brand span { color: #41ff99; font-weight: 500; }
 .lab-brand b { font: 600 .76rem/1 ui-monospace, monospace; letter-spacing: .1em; }
 .lab-links { display: flex; flex-wrap: wrap; gap: clamp(.75rem,3vw,2.5rem); }
 .lab-links a { font: 550 .92rem/1.3 system-ui,sans-serif; }
-.lab-links a:hover, .lab-links a[aria-current] { color: #ff9f8a; text-decoration: underline; text-underline-offset: .35em; }
-.lab-skip { position: absolute; z-index: 99; left: .5rem; top: .5rem; transform: translateY(-200%); padding: .65rem 1rem; color: #171713; background: #fff; }
+.lab-links a:hover, .lab-links a[aria-current] { color: #41ff99; text-decoration: underline; text-underline-offset: .35em; }
+.lab-skip { position: absolute; z-index: 99; left: .5rem; top: .5rem; transform: translateY(-200%); padding: .65rem 1rem; color: #080514; background: #fff; }
 .lab-skip:focus { transform: none; }
-:focus-visible { outline: 3px solid #ffab83; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #52bcff; outline-offset: 3px; }
 /* Let tablet navigation wrap before font metrics cause horizontal overflow. */
 @media(max-width: 52rem) {
   .lab-bar { flex-wrap: wrap; }
@@ -28,20 +28,21 @@
 }
 
 
-/* FR3KD3V Matrix nav — shared by the homepage, films and product register. */
-.lab-nav{background:rgba(2,10,6,.98);color:#dcffe5;border-color:#235a37}
-.lab-brand{color:#edffec;font-weight:950;letter-spacing:-.065em}
-.lab-brand span{color:#74ff8e;text-shadow:0 0 20px rgba(45,255,112,.4)}
-.lab-brand b{color:#9bdbab}
-.lab-links a{color:#aadab6;font:750 .8rem/1.4 ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
-.lab-links a:hover,.lab-links a[aria-current]{color:#78ff99;text-decoration-color:#72ff94}
-.lab-skip{background:#80ff98;color:#04120a}
-:focus-visible{outline-color:#81ffa1}
-
-/* Shared platform navigation across product, media, film and campaign entry points. */
-.lab-nav{background:#07110d;color:#e9f2ec;border-color:#263c34}
-.lab-bar{max-width:1280px}
-.lab-brand span{color:#82ffac}
-.lab-brand b{color:#b2c8b9}
-.lab-links a{color:#b6cbbe;letter-spacing:.035em;font:650 .79rem/1.4 ui-monospace,monospace}
-.lab-links a:hover,.lab-links a[aria-current]{color:#82ffac;text-decoration-color:#82ffac}
+/* Field edition: keep all destinations available without JavaScript. */
+@font-face{font-family:Space Grotesk;src:url(/assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap}
+.lab-nav{background:#080514;color:#f2f3ff;border-color:#322451}
+.lab-bar{max-width:1280px;padding-inline:clamp(1rem,4vw,3.5rem)}
+.lab-brand{font:700 1.8rem/1 'Space Grotesk',sans-serif;text-shadow:none}
+.lab-brand span,.lab-links a:hover,.lab-links a[aria-current]{color:#41ff99;text-decoration-color:currentColor;text-shadow:none}
+.lab-brand b{color:#f2f3ff}
+.lab-links{gap:0 clamp(.8rem,2vw,2rem)}
+.lab-links a{font:550 .92rem/1.4 system-ui,sans-serif;color:#ced5f1;text-transform:none;letter-spacing:0}
+.compact-links{display:none}
+.lab-skip{background:#41ff99;color:#080514}
+:focus-visible{outline:3px solid #52bcff;outline-offset:3px}
+@media(max-width:62rem){
+  .wide-links{display:none}
+  .compact-links{display:block}
+  .compact-links summary{cursor:pointer;padding:12px;font:600 15px/20px system-ui}
+  .compact-links .lab-links{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;background:#100c23;padding:12px 5%;border-block:1px solid #645390}
+}

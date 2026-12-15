@@ -25,8 +25,11 @@ export function metadata(path, title, description) {
 }
 
 export function navigation(path, main = "main-content") {
-  const links = [["/","Platform"], ["/projects/", "Systems"], ["/#evidence", "Evidence"], ["/films/", "Films"], ["/media", "Media"], ["/invest/", "Partner"], ["/#contact", "Contact"]];
+  const links = [["/","Platform"], ["/projects/", "Systems"], ["/#evidence", "Evidence"], ["/films/", "Films"], ["/media", "Media"], ["/workflow-reliability/", "Services"], ["/invest/", "Partner"], ["/#contact", "Contact"]];
+  const routes = links.map(([href, name]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${name}</a>`).join("");
   return `<a class="lab-skip" href="#${main}">Skip to content</a>
 <nav class="lab-nav" aria-label="Primary"><div class="lab-bar"><a class="lab-brand" aria-label="FR3K Field Lab home" href="/">FR3K<span>/</span><b>FIELD LAB</b></a>
-<div class="lab-links">${links.map(([href, name]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${name}</a>`).join("")}</div></div></nav>`;
+<div class="lab-links wide-links">${routes}</div>
+<details class="compact-links"><summary>Menu</summary><div class="lab-links">${routes}</div></details></div></nav>
+<script defer src="/assets/js/compact-nav.js"></script>`;
 }
